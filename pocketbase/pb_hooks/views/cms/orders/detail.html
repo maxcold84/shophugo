@@ -1,0 +1,44 @@
+{{/* D:\cod\shop_home_26\shophugo\pocketbase\pb_hooks\views\cms\orders\detail.html */}}
+<div class="cms-shell">
+  <aside class="cms-shell__sidebar">
+    <a class="cms-shell__brand" href="/cms/orders">
+      <p class="cms-shell__eyebrow">Shop Hugo</p>
+      <h1 class="cms-shell__title">주문 상세</h1>
+      <p class="cms-shell__tagline">주문 상태와 payload를 확인합니다.</p>
+    </a>
+    <nav class="cms-shell__nav">
+      <a href="/cms">대시보드</a>
+      <a href="/cms/products">상품 관리</a>
+      <a href="/cms/categories">카테고리 관리</a>
+      <a href="/cms/orders">주문 관리</a>
+    </nav>
+  </aside>
+
+  <main class="cms-shell__content">
+    <section class="cms-card cms-section">
+      <div class="cms-section__header">
+        <h2>주문 #{{.id}}</h2>
+        <p>현재 상태를 변경하거나 payload를 검토하세요.</p>
+      </div>
+
+      <div id="order-status-panel">
+        <p><strong>현재 상태</strong> {{.status}}</p>
+        <form hx-patch="/cms/orders/{{.id}}/status" hx-target="#order-status-panel" hx-swap="outerHTML">
+          <select name="status">
+            <option value="pending" {{if eq .status "pending"}}selected{{end}}>pending</option>
+            <option value="paid" {{if eq .status "paid"}}selected{{end}}>paid</option>
+            <option value="shipped" {{if eq .status "shipped"}}selected{{end}}>shipped</option>
+            <option value="done" {{if eq .status "done"}}selected{{end}}>done</option>
+          </select>
+          <button class="cms-button" type="submit">상태 변경</button>
+        </form>
+      </div>
+
+      <h3>주문 상품</h3>
+      <pre>{{.itemsJson}}</pre>
+
+      <h3>배송/결제 정보</h3>
+      <pre>{{.addressJson}}</pre>
+    </section>
+  </main>
+</div>

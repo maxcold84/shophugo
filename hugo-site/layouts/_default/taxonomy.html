@@ -1,0 +1,13 @@
+{{ define "main" }}
+<section class="taxonomy-shell">
+  <div class="taxonomy-shell__inner">
+    <p class="page-shell__eyebrow">Taxonomy</p>
+    <h1>{{ .Title }}</h1>
+    <ul>
+      {{ range .Pages }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}

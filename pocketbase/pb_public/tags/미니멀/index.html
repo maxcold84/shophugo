@@ -1,0 +1,127 @@
+
+
+
+
+
+
+  
+
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>미니멀 | Shop Hugo</title>
+    <meta name="description" content="Hugo와 PocketBase로 구동되는 정적 우선 커머스">
+    <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#111827">
+    <link rel="canonical" href="http://localhost:8090/tags/%EB%AF%B8%EB%8B%88%EB%A9%80/">
+    <link rel="stylesheet" href="/css/main.css">
+    
+  </head>
+  <body class="page page--section-tags">
+    <a class="skip-link" href="#main-content">본문 바로가기</a>
+    
+
+
+<header class="site-header" id="top">
+  <div class="site-header__inner">
+    <div class="site-header__brand">
+      <a class="site-header__logo" href="/" aria-label="Shop Hugo 홈">
+        <span class="site-header__logo-mark">SH</span>
+        <span class="site-header__logo-text">Shop Hugo</span>
+      </a>
+      <p class="site-header__tagline">Hugo와 PocketBase로 구동되는 정적 우선 커머스</p>
+    </div>
+
+    <nav class="site-header__nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/products/">상품</a>
+      <a href="/categories/">카테고리</a>
+      <a href="/cms">CMS</a>
+    </nav>
+
+    <div class="site-header__actions">
+      <form class="site-header__search" action="/products/" method="get" role="search">
+        <label for="site-search">상품 검색</label>
+        <input id="site-search" name="q" type="search" placeholder="상품명 또는 SKU 검색">
+        <button type="submit">검색</button>
+      </form>
+
+      <button
+        class="site-header__cart"
+        type="button"
+        aria-controls="cart-mini-panel"
+        hx-post="/hda/cart/mini"
+        hx-target="#cart-mini-panel"
+        hx-swap="innerHTML"
+        hx-vals="js:window.Cart ? Cart.getHxVals() : { items: '[]', cart: '[]', cartCount: 0, cartSubtotal: 0 }">
+        <span class="site-header__cart-label">장바구니</span>
+        <span class="site-header__cart-summary" data-cart-empty>비어 있음</span>
+        <span class="site-header__cart-summary" data-cart-filled hidden>
+          <span data-cart-count>0</span>개 · <span data-cart-subtotal-formatted>₩0</span>
+        </span>
+        <span class="site-header__cart-badge" data-cart-count>0</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="cart-mini-panel" class="site-header__cart-panel" aria-live="polite"></div>
+</header>
+    <main id="main-content" class="site-main">
+      
+<section class="taxonomy-shell">
+  <div class="taxonomy-shell__inner">
+    <p class="page-shell__eyebrow">Taxonomy</p>
+    <h1>미니멀</h1>
+    <ul>
+      
+        <li><a href="/products/minimal-watch/">미니멀 워치</a></li>
+      
+    </ul>
+  </div>
+</section>
+
+    </main>
+    
+
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <section class="site-footer__column" aria-labelledby="footer-brand-title">
+      <h2 id="footer-brand-title">Shop Hugo</h2>
+      <p>Hugo와 PocketBase로 구동되는 정적 우선 커머스</p>
+      <p>정적 렌더링과 HDA 조합으로 빠른 탐색, 탄탄한 SEO, 단순한 운영 흐름을 지향합니다.</p>
+    </section>
+
+    <nav class="site-footer__column" aria-label="바로가기">
+      <h2>바로가기</h2>
+      <a href="/">홈</a>
+      <a href="/products/">전체 상품</a>
+      <a href="/categories/">카테고리</a>
+      <a href="/cms">운영 CMS</a>
+    </nav>
+
+    <section class="site-footer__column" aria-labelledby="footer-support-title">
+      <h2 id="footer-support-title">고객 지원</h2>
+      <p>평일 10:00 - 18:00</p>
+      <p><a href="mailto:support@shophugo.local">support@shophugo.local</a></p>
+      <p><a href="tel:+82-2-0000-0000">02-0000-0000</a></p>
+      <p>주문 및 재고 정보는 결제 직전에 서버에서 다시 검증됩니다.</p>
+    </section>
+  </div>
+
+  <div class="site-footer__meta">
+    <small>&copy; 2026 Shop Hugo. All rights reserved.</small>
+    <p>Hugo + PocketBase + htmx storefront boilerplate</p>
+  </div>
+</footer>
+    <noscript>
+      <div class="site-noscript">일부 동적 장바구니 기능은 JavaScript가 활성화되어야 동작합니다.</div>
+    </noscript>
+    <script src="/js/htmx.min.js" defer></script>
+    <script src="/js/cart.js" defer></script>
+    
+  </body>
+</html>

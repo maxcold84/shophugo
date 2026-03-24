@@ -1,0 +1,28 @@
+{{ define "main" }}
+{{ $products := where site.RegularPages "Section" "products" }}
+{{ $featured := where $products "Params.featured" true }}
+<section class="home-shell">
+  <div class="home-shell__inner">
+    <p class="page-shell__eyebrow">Shop Hugo</p>
+    <h1>정적 우선 커머스 보일러플레이트</h1>
+    <p>Hugo 정적 페이지와 PocketBase HDA 조각이 함께 동작하는 쇼핑몰 스타터입니다.</p>
+    {{ if gt (len $featured) 0 }}
+      <div class="product-grid" style="margin-top:24px;">
+        {{ range first 3 $featured }}
+          <article class="product-card">
+            <a class="product-card__media" href="{{ .RelPermalink }}">{{ if .Params.image }}<img src="{{ .Params.image | relURL }}" alt="{{ .Title }}">{{ else }}<div class="product-card__placeholder">{{ .Title }}</div>{{ end }}</a>
+            <div class="product-card__body">
+              <p class="product-card__sku">추천 상품</p>
+              <h2 class="product-card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+              <p class="product-card__summary">{{ .Params.description }}</p>
+              <p class="product-card__price">₩{{ .Params.price }}</p>
+            </div>
+          </article>
+        {{ end }}
+      </div>
+    {{ else }}
+      <p style="margin-top:16px;color:var(--muted);">추천 상품은 샘플 콘텐츠가 추가되면 이 영역에 표시됩니다.</p>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

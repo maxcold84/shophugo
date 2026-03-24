@@ -1,0 +1,100 @@
+{{/* D:\cod\shop_home_26\shophugo\pocketbase\pb_hooks\views\cms\categories\list.html */}}
+{{if .partialOnly}}
+<div id="cms-categories-table" class="cms-card cms-section">
+  <div class="cms-section__header">
+    <h2>카테고리 목록</h2>
+    <p>등록된 카테고리 {{.count}}건</p>
+  </div>
+  <table class="cms-table" style="width:100%;border-collapse:collapse;">
+    <thead>
+      <tr>
+        <th style="text-align:left;padding:10px 8px;">카테고리</th>
+        <th style="text-align:left;padding:10px 8px;">Slug</th>
+        <th style="text-align:left;padding:10px 8px;">정렬</th>
+        <th style="text-align:left;padding:10px 8px;">관리</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{if .hasRows}}
+        {{range .rows}}
+          <tr id="category-row-{{.id}}">
+            <td style="padding:14px 8px;"><strong>{{.name}}</strong>{{if .description}}<br><span style="color:#6b7280;">{{.description}}</span>{{end}}</td>
+            <td style="padding:14px 8px;">{{.slug}}</td>
+            <td style="padding:14px 8px;">{{.sortOrder}}</td>
+            <td style="padding:14px 8px;display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="cms-link-button" href="/cms/categories/{{.id}}">수정</a>
+              <button class="cms-button" type="button" hx-delete="/cms/categories/{{.id}}" hx-target="#category-row-{{.id}}" hx-swap="outerHTML" hx-confirm="삭제하시겠습니까?">삭제</button>
+            </td>
+          </tr>
+        {{end}}
+      {{else}}
+        <tr>
+          <td colspan="4" style="padding:18px 8px;">{{.emptyMessage}}</td>
+        </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+{{else}}
+<div class="cms-shell">
+  <aside class="cms-shell__sidebar">
+    <a class="cms-shell__brand" href="/cms">
+      <p class="cms-shell__eyebrow">Shop Hugo</p>
+      <h1 class="cms-shell__title">카테고리 관리</h1>
+      <p class="cms-shell__tagline">카테고리 목록과 정렬을 관리합니다.</p>
+    </a>
+    <nav class="cms-shell__nav">
+      <a href="/cms">대시보드</a>
+      <a href="/cms/products">상품 관리</a>
+      <a href="/cms/categories">카테고리 관리</a>
+      <a href="/cms/orders">주문 관리</a>
+      <a href="/cms/logout">로그아웃</a>
+    </nav>
+  </aside>
+
+  <main class="cms-shell__content">
+    <header class="cms-card cms-topbar">
+      <p class="cms-topbar__crumb">CMS / Categories</p>
+      <div class="cms-topbar__actions">
+        <a class="cms-button" href="/cms/categories/new">카테고리 등록</a>
+      </div>
+    </header>
+
+    <div id="cms-categories-table" class="cms-card cms-section">
+      <div class="cms-section__header">
+        <h2>카테고리 목록</h2>
+        <p>등록된 카테고리 {{.count}}건</p>
+      </div>
+      <table class="cms-table" style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr>
+            <th style="text-align:left;padding:10px 8px;">카테고리</th>
+            <th style="text-align:left;padding:10px 8px;">Slug</th>
+            <th style="text-align:left;padding:10px 8px;">정렬</th>
+            <th style="text-align:left;padding:10px 8px;">관리</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{if .hasRows}}
+            {{range .rows}}
+              <tr id="category-row-{{.id}}">
+                <td style="padding:14px 8px;"><strong>{{.name}}</strong>{{if .description}}<br><span style="color:#6b7280;">{{.description}}</span>{{end}}</td>
+                <td style="padding:14px 8px;">{{.slug}}</td>
+                <td style="padding:14px 8px;">{{.sortOrder}}</td>
+                <td style="padding:14px 8px;display:flex;gap:8px;flex-wrap:wrap;">
+                  <a class="cms-link-button" href="/cms/categories/{{.id}}">수정</a>
+                  <button class="cms-button" type="button" hx-delete="/cms/categories/{{.id}}" hx-target="#category-row-{{.id}}" hx-swap="outerHTML" hx-confirm="삭제하시겠습니까?">삭제</button>
+                </td>
+              </tr>
+            {{end}}
+          {{else}}
+            <tr>
+              <td colspan="4" style="padding:18px 8px;">{{.emptyMessage}}</td>
+            </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+{{end}}

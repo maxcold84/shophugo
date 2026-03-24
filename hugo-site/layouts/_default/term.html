@@ -1,0 +1,20 @@
+{{ define "main" }}
+<section class="taxonomy-shell">
+  <div class="taxonomy-shell__inner">
+    <p class="page-shell__eyebrow">Category / Tag</p>
+    <h1>{{ .Title }}</h1>
+    <div class="product-grid" style="margin-top:24px;">
+      {{ range .Pages }}
+        <article class="product-card">
+          <a class="product-card__media" href="{{ .RelPermalink }}">{{ if .Params.image }}<img src="{{ .Params.image | relURL }}" alt="{{ .Title }}">{{ else }}<div class="product-card__placeholder">{{ .Title }}</div>{{ end }}</a>
+          <div class="product-card__body">
+            <h2 class="product-card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+            <p class="product-card__summary">{{ .Params.description }}</p>
+            <p class="product-card__price">₩{{ .Params.price }}</p>
+          </div>
+        </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

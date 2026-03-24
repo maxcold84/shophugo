@@ -7,5 +7,54 @@
     <generator>Hugo</generator>
     <language>ko-kr</language>
     <atom:link href="http://localhost:8090/categories/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>가방</title>
+      <link>http://localhost:8090/categories/%EA%B0%80%EB%B0%A9/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:8090/categories/%EA%B0%80%EB%B0%A9/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>러닝</title>
+      <link>http://localhost:8090/categories/%EB%9F%AC%EB%8B%9D/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:8090/categories/%EB%9F%AC%EB%8B%9D/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>모자</title>
+      <link>http://localhost:8090/categories/%EB%AA%A8%EC%9E%90/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:8090/categories/%EB%AA%A8%EC%9E%90/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>상의</title>
+      <link>http://localhost:8090/categories/%EC%83%81%EC%9D%98/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:8090/categories/%EC%83%81%EC%9D%98/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>셔츠</title>
+      <link>http://localhost:8090/categories/%EC%85%94%EC%B8%A0/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:8090/categories/%EC%85%94%EC%B8%A0/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>신발</title>
+      <link>http://localhost:8090/categories/%EC%8B%A0%EB%B0%9C/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:8090/categories/%EC%8B%A0%EB%B0%9C/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>액세서리</title>
+      <link>http://localhost:8090/categories/%EC%95%A1%EC%84%B8%EC%84%9C%EB%A6%AC/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:8090/categories/%EC%95%A1%EC%84%B8%EC%84%9C%EB%A6%AC/</guid>
+      <description></description>
+    </item>
   </channel>
 </rss>

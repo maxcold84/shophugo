@@ -65,37 +65,91 @@ routerAdd("DELETE", "/cms/products/{id}", function(e) {
 });
 
 routerAdd("GET", "/cms/categories", function(e) {
-  var layoutPath = __hooks + '/views/cms/layout.html';
+  var layoutPath = __hooks + "/views/cms/layout.html";
+  var listPath = __hooks + "/views/cms/categories/list.html";
+  function trimString(value) { if (value === null || value === undefined) { return ""; } return String(value).replace(/^\s+|\s+$/g, ""); }
   function renderLayout(title, bodyHtml) { return e.html(200, $template.loadFiles(layoutPath).render({ pageTitle: title, pageClass: 'cms-page cms-page--categories', bodyHtml: bodyHtml })); }
-  var body = [ '<div class="cms-shell">', '  <aside class="cms-shell__sidebar"><a class="cms-shell__brand" href="/cms"><p class="cms-shell__eyebrow">Shop Hugo</p><h1 class="cms-shell__title">카테고리 관리</h1><p class="cms-shell__tagline">Step 14에서 실제 카테고리 CRUD 템플릿과 라우트가 확장됩니다.</p></a><nav class="cms-shell__nav"><a href="/cms">대시보드</a><a href="/cms/products">상품 관리</a><a href="/cms/categories">카테고리 관리</a><a href="/cms/orders">주문 관리</a></nav></aside>', '  <main class="cms-shell__content"><section class="cms-card cms-section"><div class="cms-section__header"><h2>카테고리 관리 준비됨</h2><p>현재 단계에서는 링크와 레이아웃만 준비되어 있고, 상세 CRUD는 Step 14에서 연결됩니다.</p></div></section></main>', '</div>' ].join('');
-  return renderLayout('CMS 카테고리 관리', body);
+  function isHxRequest() { return trimString(e.request.header.get("HX-Request")).toLowerCase() === "true"; }
+  function queryRows() { var rows = arrayOf(new DynamicModel({ id: '', name: '', slug: '', description: '', sort_order: 0 })); try { e.app.db().select('id', 'name', 'slug', 'description', 'sort_order').from('categories').limit(200).all(rows); } catch (error) { return []; } return rows; }
+  function mapRows(rows) { var mapped = []; var i = 0; var row = null; for (i = 0; i < rows.length; i += 1) { row = rows[i]; mapped.push({ id: row.id, name: trimString(row.name), slug: trimString(row.slug), description: trimString(row.description), sortOrder: row.sort_order || 0 }); } return mapped; }
+  function renderList(rows, partialOnly, emptyMessage) { var bodyHtml = $template.loadFiles(listPath).render({ partialOnly: partialOnly, count: rows.length, hasRows: rows.length > 0, emptyMessage: emptyMessage, rows: rows }); if (partialOnly) { return e.html(200, bodyHtml); } return renderLayout('CMS 카테고리 관리', bodyHtml); }
+  var rows = [];
+  try { e.app.findCollectionByNameOrId('categories'); } catch (error) { return renderList([], isHxRequest(), 'categories 컬렉션이 아직 준비되지 않았습니다.'); }
+  rows = mapRows(queryRows());
+  return renderList(rows, isHxRequest(), '등록된 카테고리가 없습니다.');
+});
+
+routerAdd("GET", "/cms/categories/new", function(e) {
+  var layoutPath = __hooks + "/views/cms/layout.html";
+  var formPath = __hooks + "/views/cms/categories/form.html";
+  function renderLayout(title, bodyHtml) { return e.html(200, $template.loadFiles(layoutPath).render({ pageTitle: title, pageClass: 'cms-page cms-page--category-form', bodyHtml: bodyHtml })); }
+  var bodyHtml = $template.loadFiles(formPath).render({ missing: false, sidebarTitle: '카테고리 등록', sidebarTagline: '새 카테고리를 등록합니다.', heading: '새 카테고리 등록', message: '저장 성공 시 HX-Redirect로 목록으로 돌아갑니다.', id: '', name: '', slug: '', descriptionField: '', sortOrder: 0, submitLabel: '저장' });
+  return renderLayout('CMS 카테고리 등록', bodyHtml);
+});
+
+routerAdd("GET", "/cms/categories/{id}", function(e) {
+  var layoutPath = __hooks + "/views/cms/layout.html";
+  var formPath = __hooks + "/views/cms/categories/form.html";
+  function trimString(value) { if (value === null || value === undefined) { return ''; } return String(value).replace(/^\s+|\s+$/g, ''); }
+  function renderLayout(title, bodyHtml) { return e.html(200, $template.loadFiles(layoutPath).render({ pageTitle: title, pageClass: 'cms-page cms-page--category-form', bodyHtml: bodyHtml })); }
+  var id = trimString(e.request.pathValue('id')); var record = null; var bodyHtml = '';
+  try { record = e.app.findRecordById('categories', id); } catch (error) { record = null; }
+  if (!record) { bodyHtml = $template.loadFiles(formPath).render({ missing: true, sidebarTitle: '카테고리 수정', sidebarTagline: '등록된 카테고리를 찾을 수 없습니다.', heading: '카테고리를 찾을 수 없습니다.', message: '목록으로 돌아가 다시 선택해주세요.', id: '', name: '', slug: '', descriptionField: '', sortOrder: 0, submitLabel: '저장' }); return renderLayout('카테고리를 찾을 수 없음', bodyHtml); }
+  bodyHtml = $template.loadFiles(formPath).render({ missing: false, sidebarTitle: '카테고리 수정', sidebarTagline: '기존 카테고리 정보를 수정합니다.', heading: trimString(record.getString('name')) || '카테고리 수정', message: '카테고리 정보를 수정한 뒤 저장하세요.', id: record.id, name: trimString(record.getString('name')), slug: trimString(record.getString('slug')), descriptionField: trimString(record.getString('description')), sortOrder: record.get('sort_order'), submitLabel: '저장' });
+  return renderLayout('CMS 카테고리 수정', bodyHtml);
+});
+
+routerAdd("POST", "/cms/categories/save", function(e) {
+  function trimString(value) { if (value === null || value === undefined) { return ''; } return String(value).replace(/^\s+|\s+$/g, ''); }
+  function toNumber(value) { var parsed = Number(value); if (isNaN(parsed)) { return 0; } return parsed; }
+  function slugify(value) { var slug = trimString(value).toLowerCase(); slug = slug.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); if (!slug) { return ''; } return slug; }
+  var id = trimString(e.request.formValue('id')); var name = trimString(e.request.formValue('name')); var slug = trimString(e.request.formValue('slug')); var collection = null; var record = null; var isHx = trimString(e.request.header.get('HX-Request')).toLowerCase() === 'true';
+  if (!name) { return e.html(400, '<div class="cms-alert" role="alert">카테고리명은 필수입니다.</div>'); }
+  if (!slug) { slug = slugify(name); }
+  try { collection = e.app.findCollectionByNameOrId('categories'); } catch (error) { return e.html(500, '<div class="cms-alert" role="alert">categories 컬렉션을 찾을 수 없습니다.</div>'); }
+  if (id) { try { record = e.app.findRecordById('categories', id); } catch (error2) { record = null; } }
+  if (!record) { record = new Record(collection); }
+  record.setIfFieldExists('name', name); record.setIfFieldExists('slug', slug); record.setIfFieldExists('description', trimString(e.request.formValue('description'))); record.setIfFieldExists('sort_order', toNumber(e.request.formValue('sort_order')));
+  try { e.app.save(record); } catch (error3) { return e.html(400, '<div class="cms-alert" role="alert">카테고리 저장에 실패했습니다. ' + trimString(error3) + '</div>'); }
+  if (isHx) { e.response.header().set('HX-Redirect', '/cms/categories'); return e.html(200, ''); }
+  return e.redirect(303, '/cms/categories');
+});
+
+routerAdd("DELETE", "/cms/categories/{id}", function(e) {
+  function trimString(value) { if (value === null || value === undefined) { return ''; } return String(value).replace(/^\s+|\s+$/g, ''); }
+  var id = trimString(e.request.pathValue('id')); var record = null;
+  try { record = e.app.findRecordById('categories', id); } catch (error) { record = null; }
+  if (!record) { return e.html(404, ''); }
+  try { e.app.delete(record); } catch (error2) { return e.html(500, '<tr><td colspan="4">삭제에 실패했습니다.</td></tr>'); }
+  return e.html(200, '');
 });
 
 routerAdd("GET", "/cms/orders", function(e) {
   var layoutPath = __hooks + '/views/cms/layout.html';
+  var listPath = __hooks + '/views/cms/orders/list.html';
   function trimString(value) { if (value === null || value === undefined) { return ''; } return String(value).replace(/^\s+|\s+$/g, ''); }
   function toNumber(value) { var parsed = Number(value); if (isNaN(parsed)) { return 0; } return parsed; }
   function formatMoney(value) { var amount = Math.round(toNumber(value)); var text = String(amount); var parts = []; while (text.length > 3) { parts.unshift(text.slice(-3)); text = text.slice(0, -3); } if (text.length) { parts.unshift(text); } return '₩' + parts.join(','); }
   function renderLayout(title, bodyHtml) { return e.html(200, $template.loadFiles(layoutPath).render({ pageTitle: title, pageClass: 'cms-page cms-page--orders', bodyHtml: bodyHtml })); }
   var rows = arrayOf(new DynamicModel({ id: '', total: 0, status: '', created: '' }));
-  var html = []; var i = 0; var row = null;
+  var mapped = []; var i = 0; var row = null;
   try { e.app.findCollectionByNameOrId('orders'); } catch (error) { return renderLayout('CMS 주문 관리', '<div class="cms-card cms-section"><div class="cms-section__header"><h2>주문 컬렉션이 없습니다.</h2><p>orders 컬렉션이 준비되면 이 영역에 주문 목록이 표시됩니다.</p></div></div>'); }
-  try { e.app.db().select('id', 'total', 'status', 'created').from('orders').orderBy('created DESC').limit(200).all(rows); } catch (error2) { rows = []; }
-  html.push('<div class="cms-shell">'); html.push('<aside class="cms-shell__sidebar"><a class="cms-shell__brand" href="/cms"><p class="cms-shell__eyebrow">Shop Hugo</p><h1 class="cms-shell__title">주문 관리</h1><p class="cms-shell__tagline">주문 현황과 상태 변경을 관리합니다.</p></a><nav class="cms-shell__nav"><a href="/cms">대시보드</a><a href="/cms/products">상품 관리</a><a href="/cms/categories">카테고리 관리</a><a href="/cms/orders">주문 관리</a></nav></aside>'); html.push('<main class="cms-shell__content"><section class="cms-card cms-section"><div class="cms-section__header"><h2>주문 목록</h2><p>Step 15에서 상세 주문 화면이 확장됩니다.</p></div><table class="cms-table" style="width:100%;border-collapse:collapse;"><thead><tr><th style="text-align:left;padding:10px 8px;">주문 번호</th><th style="text-align:left;padding:10px 8px;">합계</th><th style="text-align:left;padding:10px 8px;">상태</th><th style="text-align:left;padding:10px 8px;">관리</th></tr></thead><tbody>'); if (!rows.length) { html.push('<tr><td colspan="4" style="padding:18px 8px;">등록된 주문이 없습니다.</td></tr>'); } for (i = 0; i < rows.length; i += 1) { row = rows[i]; html.push('<tr><td style="padding:14px 8px;">' + row.id + '</td><td style="padding:14px 8px;">' + formatMoney(row.total) + '</td><td style="padding:14px 8px;">' + trimString(row.status || 'pending') + '</td><td style="padding:14px 8px;"><a class="cms-link-button" href="/cms/orders/' + row.id + '">상세</a></td></tr>'); } html.push('</tbody></table></section></main></div>');
-  return renderLayout('CMS 주문 관리', html.join(''));
+  try { e.app.db().select('id', 'total', 'status', 'created').from('orders').limit(200).all(rows); } catch (error2) { rows = []; }
+  for (i = 0; i < rows.length; i += 1) { row = rows[i]; mapped.push({ id: row.id, totalDisplay: formatMoney(row.total), statusLabel: trimString(row.status || 'pending') }); }
+  return renderLayout('CMS 주문 관리', $template.loadFiles(listPath).render({ hasRows: mapped.length > 0, rows: mapped }));
 });
 
 routerAdd("GET", "/cms/orders/{id}", function(e) {
   var layoutPath = __hooks + '/views/cms/layout.html';
+  var detailPath = __hooks + '/views/cms/orders/detail.html';
   function trimString(value) { if (value === null || value === undefined) { return ''; } return String(value).replace(/^\s+|\s+$/g, ''); }
-  function escapeHtml(value) { return trimString(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;').replace(/'/g, '&#39;'); }
   function renderLayout(title, bodyHtml) { return e.html(200, $template.loadFiles(layoutPath).render({ pageTitle: title, pageClass: 'cms-page cms-page--order-detail', bodyHtml: bodyHtml })); }
   function prettyJson(value) { try { return JSON.stringify(value, null, 2); } catch (error) { return '{}'; } }
-  var id = trimString(e.request.pathValue('id')); var record = null; var body = '';
+  var id = trimString(e.request.pathValue('id')); var record = null; var bodyHtml = '';
   try { record = e.app.findRecordById('orders', id); } catch (error) { record = null; }
   if (!record) { return renderLayout('주문을 찾을 수 없음', '<div class="cms-card cms-section"><div class="cms-section__header"><h2>주문을 찾을 수 없습니다.</h2><p>목록으로 돌아가 다시 선택해주세요.</p></div><a class="cms-link-button" href="/cms/orders">주문 목록</a></div>'); }
-  body = [ '<div class="cms-shell">', '  <aside class="cms-shell__sidebar"><a class="cms-shell__brand" href="/cms/orders"><p class="cms-shell__eyebrow">Shop Hugo</p><h1 class="cms-shell__title">주문 상세</h1><p class="cms-shell__tagline">주문 상태와 payload를 확인합니다.</p></a><nav class="cms-shell__nav"><a href="/cms">대시보드</a><a href="/cms/products">상품 관리</a><a href="/cms/orders">주문 관리</a></nav></aside>', '  <main class="cms-shell__content"><section class="cms-card cms-section"><div class="cms-section__header"><h2>주문 #' + escapeHtml(record.id) + '</h2><p>현재 상태를 변경하거나 payload를 검토하세요.</p></div><div id="order-status-panel"><p><strong>현재 상태</strong> ' + escapeHtml(record.getString('status') || 'pending') + '</p><form hx-patch="/cms/orders/' + escapeHtml(record.id) + '/status" hx-target="#order-status-panel" hx-swap="outerHTML"><select name="status"><option value="pending">pending</option><option value="paid">paid</option><option value="shipped">shipped</option><option value="done">done</option></select><button class="cms-button" type="submit">상태 변경</button></form></div><h3>주문 상품</h3><pre>' + escapeHtml(prettyJson(record.getRaw('items'))) + '</pre><h3>배송/결제 정보</h3><pre>' + escapeHtml(prettyJson(record.getRaw('address'))) + '</pre></section></main></div>' ].join('');
-  return renderLayout('CMS 주문 상세', body);
+  bodyHtml = $template.loadFiles(detailPath).render({ id: record.id, status: trimString(record.getString('status') || 'pending'), itemsJson: prettyJson(record.getRaw('items')), addressJson: prettyJson(record.getRaw('address')) });
+  return renderLayout('CMS 주문 상세', bodyHtml);
 });
 
 routerAdd("PATCH", "/cms/orders/{id}/status", function(e) {

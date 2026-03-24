@@ -1,0 +1,52 @@
+{{/* D:\cod\shop_home_26\shophugo\pocketbase\pb_hooks\views\cms\orders\list.html */}}
+<div class="cms-shell">
+  <aside class="cms-shell__sidebar">
+    <a class="cms-shell__brand" href="/cms">
+      <p class="cms-shell__eyebrow">Shop Hugo</p>
+      <h1 class="cms-shell__title">주문 관리</h1>
+      <p class="cms-shell__tagline">주문 현황과 상태 변경을 관리합니다.</p>
+    </a>
+    <nav class="cms-shell__nav">
+      <a href="/cms">대시보드</a>
+      <a href="/cms/products">상품 관리</a>
+      <a href="/cms/categories">카테고리 관리</a>
+      <a href="/cms/orders">주문 관리</a>
+      <a href="/cms/logout">로그아웃</a>
+    </nav>
+  </aside>
+
+  <main class="cms-shell__content">
+    <section class="cms-card cms-section">
+      <div class="cms-section__header">
+        <h2>주문 목록</h2>
+        <p>Step 15에서 상세 주문 화면을 템플릿으로 분리한 상태입니다.</p>
+      </div>
+      <table class="cms-table" style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr>
+            <th style="text-align:left;padding:10px 8px;">주문 번호</th>
+            <th style="text-align:left;padding:10px 8px;">합계</th>
+            <th style="text-align:left;padding:10px 8px;">상태</th>
+            <th style="text-align:left;padding:10px 8px;">관리</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{if .hasRows}}
+            {{range .rows}}
+              <tr>
+                <td style="padding:14px 8px;">{{.id}}</td>
+                <td style="padding:14px 8px;">{{.totalDisplay}}</td>
+                <td style="padding:14px 8px;">{{.statusLabel}}</td>
+                <td style="padding:14px 8px;"><a class="cms-link-button" href="/cms/orders/{{.id}}">상세</a></td>
+              </tr>
+            {{end}}
+          {{else}}
+            <tr>
+              <td colspan="4" style="padding:18px 8px;">등록된 주문이 없습니다.</td>
+            </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
