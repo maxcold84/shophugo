@@ -1,0 +1,44 @@
+{{/* D:\cod\shop_home_26\shophugo\pocketbase\pb_hooks\views\hda\cart-validate.html */}}
+<div class="cart-validate cart-validate--{{.summaryClass}}" data-cart-validate>
+  <div class="cart-validate__header">
+    <p class="cart-validate__eyebrow">{{.modeLabel}}</p>
+    <h2 class="cart-validate__title">{{.summaryLabel}}</h2>
+    <p class="cart-validate__hint">{{.summaryHint}}</p>
+    {{if .syncMessage}}<p class="cart-validate__sync">{{.syncMessage}}</p>{{end}}
+  </div>
+
+  {{if .empty}}
+    <p class="cart-validate__empty">검증할 장바구니가 없습니다.</p>
+  {{else}}
+    <ul class="cart-validate__items" aria-label="검증 결과 목록">
+      {{range .items}}
+        <li class="cart-validate__item cart-validate__item--{{.statusClass}}">
+          <div class="cart-validate__item-main">
+            <strong class="cart-validate__item-name">{{.name}}</strong>
+            <p class="cart-validate__item-meta">SKU {{.sku}}{{if .option}} · 옵션 {{.option}}{{end}}</p>
+          </div>
+          <div class="cart-validate__item-side">
+            <span class="cart-validate__item-qty">요청 {{.requestedQuantity}}개{{if ne .requestedQuantity .quantity}} → 적용 {{.quantity}}개{{end}}</span>
+            <span class="cart-validate__item-total">{{.lineTotalDisplay}}</span>
+          </div>
+          <p class="cart-validate__item-status">{{.statusLabel}} · {{.message}}</p>
+        </li>
+      {{end}}
+    </ul>
+
+    <dl class="cart-validate__summary">
+      <div>
+        <dt>장바구니 수량</dt>
+        <dd>{{.cartCount}}개</dd>
+      </div>
+      <div>
+        <dt>검증 기준 합계</dt>
+        <dd>{{.subtotalDisplay}}</dd>
+      </div>
+      <div>
+        <dt>확인 필요 항목</dt>
+        <dd>{{.issueCount}}건</dd>
+      </div>
+    </dl>
+  {{end}}
+</div>

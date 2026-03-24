@@ -1,0 +1,25 @@
+{{/* D:\cod\shop_home_26\shophugo\pocketbase\pb_hooks\views\hda\checkout\confirm.html */}}
+<div class="checkout-confirm checkout-confirm--success" data-checkout-step="confirm">
+  <div class="checkout-confirm__header">
+    <p class="checkout-confirm__eyebrow">Checkout</p>
+    <h2 class="checkout-confirm__title">주문이 완료되었습니다.</h2>
+    <p class="checkout-confirm__message">{{.orderMessage}}</p>
+  </div>
+
+  <div class="checkout-confirm__summary">
+    <p><strong>주문 번호</strong> {{.orderId}}</p>
+    <p><strong>결제 수단</strong> {{.paymentMethod}}</p>
+    <p><strong>주문 합계</strong> {{.subtotalDisplay}}</p>
+    <p><strong>배송지</strong> {{.addressName}} / {{.addressPhone}} / ({{.addressZipcode}}) {{.addressLine1}} {{.addressLine2}}</p>
+  </div>
+
+  <ul class="checkout-confirm__items" aria-label="주문 상품 목록">
+    {{range .checkoutItems}}
+      <li class="checkout-confirm__item">
+        <strong>{{.name}}</strong>
+        <span>SKU {{.sku}}{{if .option}} · 옵션 {{.option}}{{end}}</span>
+        <span>{{.quantity}}개</span>
+      </li>
+    {{end}}
+  </ul>
+</div>

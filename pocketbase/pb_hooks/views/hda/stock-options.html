@@ -1,0 +1,22 @@
+{{/* D:\cod\shop_home_26\shophugo\pocketbase\pb_hooks\views\hda\stock-options.html */}}
+<div class="stock-options stock-options--{{.statusClass}}" data-stock-options data-sku="{{.sku}}">
+  <div class="stock-options__summary">
+    <p class="stock-options__status">{{.statusLabel}}</p>
+    {{if .hint}}<p class="stock-options__hint">{{.hint}}</p>{{end}}
+  </div>
+
+  {{if .hasOptions}}
+    <label class="stock-options__label" for="product-option">옵션</label>
+    <select id="product-option" name="option" data-product-option {{if .disableSelection}}disabled{{end}}>
+      {{.optionsHtml|raw}}
+    </select>
+  {{else}}
+    <input type="hidden" name="option" value="" data-product-option>
+  {{end}}
+
+  {{if .showCount}}
+    <p class="stock-options__availability">즉시 구매 가능한 수량: {{.availableStock}}개</p>
+  {{else}}
+    <p class="stock-options__availability">현재 선택 가능한 재고가 없습니다.</p>
+  {{end}}
+</div>

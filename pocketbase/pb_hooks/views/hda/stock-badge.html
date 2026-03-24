@@ -1,0 +1,7 @@
+{{/* D:\cod\shop_home_26\shophugo\pocketbase\pb_hooks\views\hda\stock-badge.html */}}
+<span class="stock-badge stock-badge--{{.statusClass}}" data-stock-badge data-sku="{{.sku}}" data-stock-state="{{.statusClass}}">
+  <strong class="stock-badge__label">{{.statusLabel}}</strong>
+  {{if .showCount}}<span class="stock-badge__count">{{.availableStock}}개 남음</span>{{end}}
+  {{if .hasOptions}}<span class="stock-badge__meta">옵션 선택 가능</span>{{end}}
+  {{if .hint}}<span class="stock-badge__hint">{{.hint}}</span>{{end}}
+</span>

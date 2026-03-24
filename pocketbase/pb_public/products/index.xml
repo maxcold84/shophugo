@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>전체 상품 on Shop Hugo</title>
+    <link>http://localhost:8090/products/</link>
+    <description>Recent content in 전체 상품 on Shop Hugo</description>
+    <generator>Hugo</generator>
+    <language>ko-kr</language>
+    <atom:link href="http://localhost:8090/products/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>스텝4 검증 스니커즈</title>
+      <link>http://localhost:8090/products/step4-validation-sneaker/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:8090/products/step4-validation-sneaker/</guid>
+      <description>&lt;p&gt;검증용 상세 본문입니다.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

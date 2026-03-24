@@ -1,0 +1,226 @@
+{{ define "main" }}{{/* D:\cod\shop_home_26\shophugo\hugo-site\layouts\products\single.html */}}
+{{ $slug := .Params.slug | default .Slug | default (.Title | urlize) }}
+{{ $sku := .Params.sku | default $slug }}
+{{ $price := .Params.price | default 0 }}
+{{ $images := .Params.images | default (slice) }}
+{{ $primaryImage := .Params.image | default "" }}
+{{ if and (eq $primaryImage "") (gt (len $images) 0) }}
+  {{ $primaryImage = index $images 0 }}
+{{ end }}
+{{ $summary := .Params.description | default .Description }}
+{{ if eq $summary "" }}
+  {{ $summary = .Summary | plainify }}
+{{ end }}
+<section class="product-detail page-shell" data-product-detail>
+  <div class="page-shell__inner product-detail__inner">
+    <div class="product-detail__gallery">
+      <div class="product-detail__primary-media">
+        {{ if $primaryImage }}
+          <img src="{{ $primaryImage | relURL }}" alt="{{ .Title }} 대표 이미지" loading="eager">
+        {{ else }}
+          <div class="product-detail__placeholder" aria-hidden="true">{{ .Title }}</div>
+        {{ end }}
+      </div>
+
+      {{ if gt (len $images) 1 }}
+        <div class="product-detail__thumbs" aria-label="추가 이미지">
+          {{ range $images }}
+            <img src="{{ . | relURL }}" alt="{{ $.Title }} 추가 이미지" loading="lazy">
+          {{ end }}
+        </div>
+      {{ end }}
+    </div>
+
+    <article class="product-detail__summary" data-product-purchase>
+      <p class="page-shell__eyebrow">{{ with .Params.categories }}{{ delimit . " / " }}{{ else }}Product Detail{{ end }}</p>
+      <h1>{{ .Title }}</h1>
+      <p class="product-detail__sku">SKU {{ $sku }}</p>
+      <p class="product-detail__description">{{ $summary | default "상품 상세 설명이 곧 추가됩니다." }}</p>
+      <p class="product-detail__price">₩{{ $price }}</p>
+
+      <div class="product-detail__stock-badge" hx-get="/hda/stock/{{ $sku }}/badge" hx-trigger="load" hx-swap="outerHTML">
+        재고 상태를 확인하는 중입니다.
+      </div>
+
+      <div class="product-detail__option-panel" hx-get="/hda/stock/{{ $sku }}/options" hx-trigger="load" hx-swap="outerHTML">
+        <label for="product-option">옵션</label>
+        <select id="product-option" name="option" data-product-option>
+          <option value="">기본 옵션</option>
+        </select>
+      </div>
+
+      <div class="product-detail__purchase-row">
+        <label for="product-quantity">수량</label>
+        <input id="product-quantity" name="quantity" type="number" min="1" value="1" data-product-quantity>
+      </div>
+
+      <div class="product-detail__actions">
+        <button
+          class="product-detail__buy-button"
+          type="button"
+          data-product-add
+          data-sku="{{ $sku }}"
+          data-name="{{ .Title }}"
+          data-price="{{ $price }}"
+          data-option=""
+          data-image="{{ $primaryImage | relURL }}"
+          data-quantity="1">
+          장바구니 담기
+        </button>
+        <button
+          class="product-detail__mini-cart-button"
+          type="button"
+          hx-post="/hda/cart/mini"
+          hx-target="#cart-mini-panel"
+          hx-swap="innerHTML"
+          hx-vals="js:window.Cart ? Cart.getHxVals() : { items: '[]', cart: '[]', cartCount: 0, cartSubtotal: 0 }">
+          미니 장바구니 열기
+        </button>
+      </div>
+
+      <p class="product-detail__cart-feedback" data-product-cart-message aria-live="polite"></p>
+
+      {{ with .Params.tags }}
+        <ul class="product-detail__tags" aria-label="상품 태그">
+          {{ range . }}
+            <li>#{{ . }}</li>
+          {{ end }}
+        </ul>
+      {{ end }}
+    </article>
+  </div>
+</section>
+
+<section class="product-body page-shell">
+  <div class="page-shell__inner product-body__inner">
+    <article class="product-body__content">
+      {{ if .Content }}
+        {{ .Content }}
+      {{ else }}
+        <p>상세 본문이 아직 등록되지 않았습니다. Markdown 본문이 추가되면 이 영역에 렌더링됩니다.</p>
+      {{ end }}
+    </article>
+  </div>
+</section>
+
+<section class="recently-viewed page-shell" id="recently-viewed">
+  <div class="page-shell__inner">
+    <div
+      class="recently-viewed__panel"
+      hx-get="/hda/products/recently-viewed"
+      hx-trigger="load"
+      hx-vals="js:window.RecentlyViewed ? RecentlyViewed.getHxVals() : { ids: '' }"
+      hx-swap="innerHTML">
+      최근 본 상품을 불러오는 중입니다.
+    </div>
+  </div>
+</section>
+
+<div data-recently-viewed-sku="{{ $sku }}" hidden></div>
+{{ end }}
+
+{{ define "scripts" }}
+<script>
+(function(window, document) {
+  function findPurchaseRoot(node) {
+    while (node && node !== document) {
+      if (node.getAttribute && node.getAttribute("data-product-purchase") !== null) {
+        return node;
+      }
+
+      node = node.parentNode;
+    }
+
+    return null;
+  }
+
+  function readOption(root) {
+    var optionField;
+
+    if (!root || !root.querySelector) {
+      return "";
+    }
+
+    optionField = root.querySelector("[name='option']");
+    if (!optionField) {
+      optionField = root.querySelector("[data-product-option]");
+    }
+
+    if (!optionField) {
+      return "";
+    }
+
+    return optionField.value || optionField.getAttribute("value") || "";
+  }
+
+  function readQuantity(root) {
+    var quantityField;
+    var quantity;
+
+    if (!root || !root.querySelector) {
+      return "1";
+    }
+
+    quantityField = root.querySelector("[name='quantity']");
+    if (!quantityField) {
+      quantityField = root.querySelector("[data-product-quantity]");
+    }
+
+    if (!quantityField) {
+      return "1";
+    }
+
+    quantity = parseInt(quantityField.value || quantityField.getAttribute("value") || "1", 10);
+    if (isNaN(quantity) || quantity < 1) {
+      quantity = 1;
+    }
+
+    return String(quantity);
+  }
+
+  function handleClick(event) {
+    var target = event.target || event.srcElement;
+    var feedback;
+    var root;
+
+    while (target && target !== document) {
+      if (target.getAttribute && target.getAttribute("data-product-add") !== null) {
+        if (event.preventDefault) {
+          event.preventDefault();
+        } else {
+          event.returnValue = false;
+        }
+
+        if (!window.Cart) {
+          return;
+        }
+
+        root = findPurchaseRoot(target);
+        target.setAttribute("data-option", readOption(root));
+        target.setAttribute("data-quantity", readQuantity(root));
+        window.Cart.addFromElement(target);
+
+        if (window.ShopState) {
+          window.ShopState.syncDom(document);
+        }
+
+        if (root && root.querySelector) {
+          feedback = root.querySelector("[data-product-cart-message]");
+          if (feedback) {
+            feedback.textContent = "장바구니에 담았습니다. 헤더에서 수량을 바로 확인할 수 있습니다.";
+          }
+        }
+
+        return;
+      }
+
+      target = target.parentNode;
+    }
+  }
+
+  if (document.addEventListener) {
+    document.addEventListener("click", handleClick);
+  }
+})(window, document);
+</script>
+{{ end }}

@@ -1,0 +1,186 @@
+{{ define "main" }}{{/* D:\cod\shop_home_26\shophugo\hugo-site\layouts\products\list.html */}}
+{{ $products := .RegularPages.ByWeight }}
+{{ $featuredProducts := where $products "Params.featured" true }}
+<section class="catalog-hero page-shell">
+  <div class="page-shell__inner catalog-hero__inner">
+    <p class="page-shell__eyebrow">Product Catalog</p>
+    <h1>{{ .Title | default "전체 상품" }}</h1>
+    <p>Hugo가 생성하는 정적 상품 목록입니다. 재고, 옵션, 미니 장바구니 같은 동적 영역은 htmx와 PocketBase HDA 조각이 이어서 채웁니다.</p>
+    <dl class="catalog-hero__stats">
+      <div>
+        <dt>등록 상품</dt>
+        <dd>{{ len $products }}</dd>
+      </div>
+      <div>
+        <dt>추천 상품</dt>
+        <dd>{{ len $featuredProducts }}</dd>
+      </div>
+      <div>
+        <dt>상태 확인</dt>
+        <dd>실시간 재고 HDA 연동</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="catalog-list page-shell">
+  <div class="page-shell__inner">
+    {{ if gt (len $products) 0 }}
+      <div class="product-grid" data-product-grid>
+        {{ range $products }}
+          {{ $slug := .Params.slug | default .Slug | default (.Title | urlize) }}
+          {{ $sku := .Params.sku | default $slug }}
+          {{ $price := .Params.price | default 0 }}
+          {{ $images := .Params.images | default (slice) }}
+          {{ $primaryImage := .Params.image | default "" }}
+          {{ if and (eq $primaryImage "") (gt (len $images) 0) }}
+            {{ $primaryImage = index $images 0 }}
+          {{ end }}
+          {{ $summary := .Params.description | default .Description }}
+          {{ if eq $summary "" }}
+            {{ $summary = .Summary | plainify }}
+          {{ end }}
+          <article class="product-card" data-product-card data-sku="{{ $sku }}">
+            <a class="product-card__media" href="{{ .RelPermalink }}" aria-label="{{ .Title }} 상세 보기">
+              {{ if $primaryImage }}
+                <img src="{{ $primaryImage | relURL }}" alt="{{ .Title }} 대표 이미지" loading="lazy">
+              {{ else }}
+                <div class="product-card__placeholder" aria-hidden="true">{{ .Title }}</div>
+              {{ end }}
+            </a>
+
+            <div class="product-card__body">
+              <div class="product-card__meta">
+                {{ if .Params.featured }}
+                  <span class="product-card__flag">추천</span>
+                {{ end }}
+                <span class="product-card__sku">SKU {{ $sku }}</span>
+              </div>
+
+              <h2 class="product-card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+              <p class="product-card__summary">{{ $summary | default "상품 요약 정보가 곧 제공됩니다." }}</p>
+
+              {{ with .Params.categories }}
+                <ul class="product-card__categories" aria-label="카테고리">
+                  {{ range . }}
+                    <li><a href="{{ printf "categories/%s/" (. | urlize) | relURL }}">{{ . }}</a></li>
+                  {{ end }}
+                </ul>
+              {{ end }}
+
+              <div class="product-card__stock" hx-get="/hda/stock/{{ $sku }}/badge" hx-trigger="load" hx-swap="outerHTML">
+                재고 정보를 불러오는 중입니다.
+              </div>
+
+              <div class="product-card__footer">
+                <p class="product-card__price">₩{{ $price }}</p>
+                <div class="product-card__actions">
+                  <button
+                    class="product-card__button"
+                    type="button"
+                    data-cart-add
+                    data-sku="{{ $sku }}"
+                    data-name="{{ .Title }}"
+                    data-price="{{ $price }}"
+                    data-option=""
+                    data-image="{{ $primaryImage | relURL }}"
+                    data-quantity="1">
+                    장바구니 담기
+                  </button>
+                  <a class="product-card__link" href="{{ .RelPermalink }}">상세 보기</a>
+                </div>
+                <p class="product-card__feedback" data-cart-message aria-live="polite"></p>
+              </div>
+            </div>
+          </article>
+        {{ end }}
+      </div>
+    {{ else }}
+      <section class="catalog-empty" aria-live="polite">
+        <p class="page-shell__eyebrow">No Products Yet</p>
+        <h2>등록된 상품이 아직 없습니다.</h2>
+        <p>Step 17에서 샘플 상품 Markdown이 추가되면 이 목록이 자동으로 채워집니다.</p>
+      </section>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ define "scripts" }}
+<script>
+(function(window, document) {
+  function preventDefault(event) {
+    if (!event) {
+      return;
+    }
+
+    if (event.preventDefault) {
+      event.preventDefault();
+      return;
+    }
+
+    event.returnValue = false;
+  }
+
+  function findButton(node) {
+    while (node && node !== document) {
+      if (node.getAttribute && node.getAttribute("data-cart-add") !== null) {
+        return node;
+      }
+
+      node = node.parentNode;
+    }
+
+    return null;
+  }
+
+  function findFeedbackNode(button) {
+    var node = button;
+
+    while (node && node !== document) {
+      if (node.querySelector) {
+        var feedback = node.querySelector("[data-cart-message]");
+        if (feedback) {
+          return feedback;
+        }
+      }
+
+      node = node.parentNode;
+    }
+
+    return null;
+  }
+
+  function handleClick(event) {
+    var source = event.target || event.srcElement;
+    var button = findButton(source);
+    var feedback;
+
+    if (!button) {
+      return;
+    }
+
+    preventDefault(event);
+
+    if (!window.Cart) {
+      return;
+    }
+
+    window.Cart.addFromElement(button);
+
+    if (window.ShopState) {
+      window.ShopState.syncDom(document);
+    }
+
+    feedback = findFeedbackNode(button);
+    if (feedback) {
+      feedback.textContent = "장바구니에 담았습니다.";
+    }
+  }
+
+  if (document.addEventListener) {
+    document.addEventListener("click", handleClick);
+  }
+})(window, document);
+</script>
+{{ end }}

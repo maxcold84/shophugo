@@ -1,0 +1,39 @@
+{{/* D:\cod\shop_home_26\shophugo\pocketbase\pb_hooks\views\hda\checkout\address.html */}}
+<div class="checkout-address checkout-address--{{.summaryClass}}" data-checkout-step="address">
+  <div class="checkout-address__header">
+    <p class="checkout-address__eyebrow">Checkout</p>
+    <h2 class="checkout-address__title">배송지 입력</h2>
+    <p class="checkout-address__message">{{.message}}</p>
+    {{if .errorMessage}}<p class="checkout-address__error">{{.errorMessage}}</p>{{end}}
+  </div>
+
+  <form class="checkout-address__form" hx-post="/hda/checkout/address" hx-target="#checkout-modal-content" hx-swap="outerHTML">
+    <input type="hidden" name="items" value='{{.itemsJson}}'>
+    <div class="checkout-address__field">
+      <label for="checkout-name">수령인</label>
+      <input id="checkout-name" name="name" type="text" value="{{.addressName}}" required>
+    </div>
+    <div class="checkout-address__field">
+      <label for="checkout-phone">연락처</label>
+      <input id="checkout-phone" name="phone" type="text" value="{{.addressPhone}}" required>
+    </div>
+    <div class="checkout-address__field">
+      <label for="checkout-zipcode">우편번호</label>
+      <input id="checkout-zipcode" name="zipcode" type="text" value="{{.addressZipcode}}" required>
+    </div>
+    <div class="checkout-address__field">
+      <label for="checkout-address">기본 주소</label>
+      <input id="checkout-address" name="address" type="text" value="{{.addressLine1}}" required>
+    </div>
+    <div class="checkout-address__field">
+      <label for="checkout-detail">상세 주소</label>
+      <input id="checkout-detail" name="detail" type="text" value="{{.addressLine2}}">
+    </div>
+    <button class="checkout-address__button" type="submit">결제 수단 선택</button>
+  </form>
+
+  <div class="checkout-address__summary">
+    <p>주문 수량 {{.cartCount}}개</p>
+    <p>주문 합계 {{.subtotalDisplay}}</p>
+  </div>
+</div>

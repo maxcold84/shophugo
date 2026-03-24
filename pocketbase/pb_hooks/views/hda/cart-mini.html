@@ -1,0 +1,55 @@
+{{/* D:\cod\shop_home_26\shophugo\pocketbase\pb_hooks\views\hda\cart-mini.html */}}
+<div class="cart-mini cart-mini--{{.summaryClass}}" data-cart-mini>
+  <div class="cart-mini__header">
+    <p class="cart-mini__eyebrow">{{.modeLabel}}</p>
+    <h2 class="cart-mini__title">{{.summaryLabel}}</h2>
+    <p class="cart-mini__hint">{{.summaryHint}}</p>
+  </div>
+
+  {{if .empty}}
+    <p class="cart-mini__empty">장바구니에 담긴 상품이 없습니다.</p>
+  {{else}}
+    <ul class="cart-mini__items" aria-label="장바구니 상품 목록">
+      {{range .items}}
+        <li class="cart-mini__item cart-mini__item--{{.statusClass}}">
+          <div class="cart-mini__item-main">
+            <strong class="cart-mini__item-name">{{.name}}</strong>
+            <p class="cart-mini__item-meta">SKU {{.sku}}{{if .option}} · 옵션 {{.option}}{{end}}</p>
+          </div>
+          <div class="cart-mini__item-side">
+            <span class="cart-mini__item-qty">{{.quantity}}개</span>
+            <span class="cart-mini__item-total">{{.lineTotalDisplay}}</span>
+          </div>
+          <p class="cart-mini__item-status">{{.statusLabel}} · {{.message}}</p>
+        </li>
+      {{end}}
+    </ul>
+
+    <dl class="cart-mini__summary">
+      <div>
+        <dt>담긴 수량</dt>
+        <dd>{{.cartCount}}개</dd>
+      </div>
+      <div>
+        <dt>검증 기준 합계</dt>
+        <dd>{{.subtotalDisplay}}</dd>
+      </div>
+      <div>
+        <dt>확인 필요</dt>
+        <dd>{{.issueCount}}건</dd>
+      </div>
+    </dl>
+
+    <div class="cart-mini__actions">
+      <button
+        class="cart-mini__button"
+        type="button"
+        hx-post="/hda/cart/validate"
+        hx-target="#cart-mini-panel"
+        hx-swap="innerHTML"
+        hx-vals="js:window.Cart ? Cart.getHxVals() : { items: '[]', cart: '[]', cartCount: 0, cartSubtotal: 0 }">
+        재고/가격 다시 확인
+      </button>
+    </div>
+  {{end}}
+</div>

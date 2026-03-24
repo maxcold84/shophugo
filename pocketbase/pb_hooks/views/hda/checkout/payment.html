@@ -1,0 +1,28 @@
+{{/* D:\cod\shop_home_26\shophugo\pocketbase\pb_hooks\views\hda\checkout\payment.html */}}
+<div class="checkout-payment checkout-payment--{{.summaryClass}}" data-checkout-step="payment">
+  <div class="checkout-payment__header">
+    <p class="checkout-payment__eyebrow">Checkout</p>
+    <h2 class="checkout-payment__title">결제 수단 선택</h2>
+    <p class="checkout-payment__message">{{.message}}</p>
+    {{if .errorMessage}}<p class="checkout-payment__error">{{.errorMessage}}</p>{{end}}
+  </div>
+
+  <div class="checkout-payment__summary">
+    <p><strong>수령인</strong> {{.addressName}}</p>
+    <p><strong>연락처</strong> {{.addressPhone}}</p>
+    <p><strong>주소</strong> ({{.addressZipcode}}) {{.addressLine1}} {{.addressLine2}}</p>
+    <p><strong>주문 합계</strong> {{.subtotalDisplay}}</p>
+  </div>
+
+  <form class="checkout-payment__form" hx-post="/hda/checkout/confirm" hx-target="#checkout-modal-content" hx-swap="outerHTML">
+    <input type="hidden" name="items" value='{{.itemsJson}}'>
+    <input type="hidden" name="address_json" value='{{.addressJson}}'>
+    <fieldset class="checkout-payment__methods">
+      <legend>결제 수단</legend>
+      <label><input type="radio" name="payment_method" value="card" {{if eq .paymentMethod "card"}}checked{{end}}> 신용카드</label>
+      <label><input type="radio" name="payment_method" value="bank-transfer" {{if eq .paymentMethod "bank-transfer"}}checked{{end}}> 계좌이체</label>
+      <label><input type="radio" name="payment_method" value="kakao-pay" {{if eq .paymentMethod "kakao-pay"}}checked{{end}}> 간편결제</label>
+    </fieldset>
+    <button class="checkout-payment__button" type="submit">주문 확정</button>
+  </form>
+</div>

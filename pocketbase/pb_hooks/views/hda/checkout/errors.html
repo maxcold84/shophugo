@@ -1,0 +1,24 @@
+{{/* D:\cod\shop_home_26\shophugo\pocketbase\pb_hooks\views\hda\checkout\errors.html */}}
+<div class="checkout-errors checkout-errors--{{.summaryClass}}" data-checkout-step="errors">
+  <div class="checkout-errors__header">
+    <p class="checkout-errors__eyebrow">Checkout</p>
+    <h2 class="checkout-errors__title">{{.title}}</h2>
+    <p class="checkout-errors__message">{{.message}}</p>
+  </div>
+
+  {{if .items}}
+    <ul class="checkout-errors__items" aria-label="문제 항목 목록">
+      {{range .items}}
+        <li class="checkout-errors__item checkout-errors__item--{{.statusClass}}">
+          <strong>{{.name}}</strong>
+          <span>SKU {{.sku}}{{if .option}} · 옵션 {{.option}}{{end}}</span>
+          <span>{{.statusLabel}} · {{.message}}</span>
+        </li>
+      {{end}}
+    </ul>
+  {{end}}
+
+  {{if .subtotalDisplay}}
+    <p class="checkout-errors__total">현재 계산 합계: {{.subtotalDisplay}}</p>
+  {{end}}
+</div>

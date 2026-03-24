@@ -28,8 +28,8 @@
         <section class="page-shell">
           <div class="page-shell__inner">
             <p class="page-shell__eyebrow">Shop Hugo</p>
-            <h1>{{ .Title | default $brand }}</h1>
-            <p>{{ $tagline }}</p>
+            <h1>{{ .Title | default (site.Params.brand | default site.Title) }}</h1>
+            <p>{{ site.Params.tagline | default "정적 우선 커머스 스토어" }}</p>
             <p>이 영역은 다음 Step에서 상품 목록과 상세 템플릿으로 구체화됩니다.</p>
           </div>
         </section>
