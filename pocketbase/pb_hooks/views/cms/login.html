@@ -1,0 +1,26 @@
+{{/* D:\cod\shop_home_26\shophugo\pocketbase\pb_hooks\views\cms\login.html */}}
+<div class="cms-shell cms-shell--login">
+  <main class="cms-login-wrap">
+    <section class="cms-card cms-login-card">
+      <p class="cms-shell__eyebrow">PocketBase CMS</p>
+      <div class="cms-section__header">
+        <h1>운영 CMS 로그인</h1>
+        <p>슈퍼유저 계정으로 로그인해 상품, 카테고리, 주문, 빌드 상태를 관리하세요.</p>
+      </div>
+      {{if .errorMessage}}<div class="cms-alert" role="alert">{{.errorMessage}}</div>{{end}}
+      <form class="cms-form" action="/cms/login" method="post">
+        <input type="hidden" name="next" value="{{.nextPath}}">
+        <div class="cms-form__field">
+          <label for="cms-identity">이메일</label>
+          <input id="cms-identity" name="identity" type="email" value="{{.identity}}" autocomplete="username" required>
+        </div>
+        <div class="cms-form__field">
+          <label for="cms-password">비밀번호</label>
+          <input id="cms-password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="cms-button" type="submit">CMS 로그인</button>
+      </form>
+      <p class="cms-shell__meta">로그인 성공 시 `/cms` 대시보드로 이동합니다. `/cms/**`는 모두 슈퍼유저 cookie로 보호됩니다.</p>
+    </section>
+  </main>
+</div>

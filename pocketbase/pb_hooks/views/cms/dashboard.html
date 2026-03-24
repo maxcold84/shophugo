@@ -1,0 +1,74 @@
+{{/* D:\cod\shop_home_26\shophugo\pocketbase\pb_hooks\views\cms\dashboard.html */}}
+<div class="cms-shell">
+  <aside class="cms-shell__sidebar">
+    <a class="cms-shell__brand" href="/cms">
+      <p class="cms-shell__eyebrow">Shop Hugo</p>
+      <h1 class="cms-shell__title">운영 CMS</h1>
+      <p class="cms-shell__tagline">정적 우선 커머스 운영을 위한 PocketBase 관리 레이어</p>
+    </a>
+    <nav class="cms-shell__nav" aria-label="CMS 메뉴">
+      <a href="/cms">대시보드</a>
+      <a href="/cms/products">상품 관리</a>
+      <a href="/cms/categories">카테고리 관리</a>
+      <a href="/cms/orders">주문 관리</a>
+      <a href="/_/">PocketBase Admin</a>
+      <a href="/cms/logout">로그아웃</a>
+    </nav>
+    <p class="cms-shell__meta">현재 로그인 계정: <strong>{{.email}}</strong></p>
+  </aside>
+
+  <main class="cms-shell__content">
+    <header class="cms-card cms-topbar">
+      <p class="cms-topbar__crumb">CMS / Dashboard</p>
+      <div class="cms-topbar__actions">
+        <form hx-post="/cms/build/trigger" hx-target="#cms-build-slot" hx-swap="innerHTML">
+          <button class="cms-button" type="submit">Hugo 수동 빌드</button>
+        </form>
+        <a class="cms-link-button" href="/">스토어 보기</a>
+      </div>
+    </header>
+
+    <section class="cms-card cms-section">
+      <div class="cms-section__header">
+        <h2>오늘의 운영 현황</h2>
+        <p>CMS 기본 레이아웃과 대시보드가 준비되었습니다. Step 12 이후 실제 CRUD 화면이 이 구조 안으로 확장됩니다.</p>
+      </div>
+      <div class="cms-grid cms-grid--stats">
+        <article class="cms-stat">
+          <span class="cms-stat__label">인증 상태</span>
+          <strong class="cms-stat__value">Active</strong>
+        </article>
+        <article class="cms-stat">
+          <span class="cms-stat__label">정적 빌드</span>
+          <strong class="cms-stat__value">Hugo</strong>
+        </article>
+        <article class="cms-stat">
+          <span class="cms-stat__label">동적 조각</span>
+          <strong class="cms-stat__value">htmx HDA</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="cms-card cms-section">
+      <div class="cms-section__header">
+        <h2>최근 빌드 상태</h2>
+        <p>`/cms/build/status` fragment가 이 영역에 주기적으로 들어옵니다.</p>
+      </div>
+      <div id="cms-build-slot" class="cms-build-slot" hx-get="/cms/build/status" hx-trigger="load, every 5s" hx-swap="innerHTML">
+        빌드 상태를 불러오는 중입니다.
+      </div>
+    </section>
+
+    <section class="cms-card cms-section">
+      <div class="cms-section__header">
+        <h2>다음 단계 준비</h2>
+        <p>Step 12 이후 실제 라우트와 템플릿이 아래 영역을 채웁니다.</p>
+      </div>
+      <ul class="cms-placeholder-list">
+        <li>상품 검색/등록/수정 테이블 자리</li>
+        <li>카테고리 정렬/편집 화면 자리</li>
+        <li>주문 상태 변경과 상세 화면 자리</li>
+      </ul>
+    </section>
+  </main>
+</div>

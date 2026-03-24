@@ -1,0 +1,124 @@
+{{/* D:\cod\shop_home_26\shophugo\pocketbase\pb_hooks\views\cms\layout.html */}}
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{.pageTitle}}</title>
+    <meta name="robots" content="noindex,nofollow">
+    <style>
+      :root {
+        color-scheme: light;
+        --cms-bg: #f4f1ea;
+        --cms-panel: #fffdf8;
+        --cms-line: #d7cfbf;
+        --cms-ink: #1f2937;
+        --cms-muted: #6b7280;
+        --cms-accent: #24442f;
+        --cms-accent-soft: #e6efe8;
+        --cms-danger: #b42318;
+        --cms-shadow: 0 24px 60px rgba(31, 41, 55, 0.10);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Arial, sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(255,255,255,0.9), rgba(255,255,255,0) 28%),
+          linear-gradient(135deg, #efe9db 0%, var(--cms-bg) 46%, #ebe6d8 100%);
+        color: var(--cms-ink);
+      }
+      a { color: inherit; }
+      .cms-shell { min-height: 100vh; display: grid; grid-template-columns: 280px minmax(0, 1fr); }
+      .cms-shell--login { grid-template-columns: 1fr; }
+      .cms-shell__sidebar {
+        padding: 32px 24px;
+        border-right: 1px solid rgba(36, 68, 47, 0.10);
+        background: linear-gradient(180deg, rgba(255,255,255,0.52), rgba(255,255,255,0.18));
+        backdrop-filter: blur(12px);
+      }
+      .cms-shell__brand { display: block; text-decoration: none; margin-bottom: 32px; }
+      .cms-shell__eyebrow {
+        margin: 0 0 8px;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--cms-muted);
+      }
+      .cms-shell__title { margin: 0; font-size: 28px; line-height: 1.2; }
+      .cms-shell__tagline { margin: 12px 0 0; color: var(--cms-muted); line-height: 1.6; }
+      .cms-shell__nav { display: grid; gap: 10px; }
+      .cms-shell__nav a {
+        display: block;
+        text-decoration: none;
+        padding: 12px 14px;
+        border-radius: 14px;
+        border: 1px solid transparent;
+        color: var(--cms-ink);
+        background: rgba(255,255,255,0.55);
+      }
+      .cms-shell__nav a:hover { border-color: rgba(36, 68, 47, 0.14); background: rgba(255,255,255,0.82); }
+      .cms-shell__meta { margin-top: 28px; color: var(--cms-muted); font-size: 14px; line-height: 1.6; }
+      .cms-shell__content { padding: 32px; }
+      .cms-card {
+        background: var(--cms-panel);
+        border: 1px solid var(--cms-line);
+        border-radius: 24px;
+        box-shadow: var(--cms-shadow);
+      }
+      .cms-topbar {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+        margin-bottom: 24px;
+        padding: 18px 22px;
+      }
+      .cms-topbar__crumb { margin: 0; color: var(--cms-muted); }
+      .cms-topbar__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+      .cms-button,
+      .cms-link-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 999px;
+        padding: 12px 16px;
+        text-decoration: none;
+        border: 0;
+        cursor: pointer;
+        font: inherit;
+      }
+      .cms-button { background: var(--cms-accent); color: #ffffff; }
+      .cms-link-button { background: var(--cms-accent-soft); color: var(--cms-accent); }
+      .cms-section { padding: 24px; }
+      .cms-section__header { margin-bottom: 20px; }
+      .cms-section__header h1,
+      .cms-section__header h2,
+      .cms-section__header h3 { margin: 0; }
+      .cms-section__header p { margin: 10px 0 0; color: var(--cms-muted); line-height: 1.6; }
+      .cms-grid { display: grid; gap: 20px; }
+      .cms-grid--stats { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+      .cms-stat { padding: 18px; border-radius: 18px; background: #fff; border: 1px solid #ece4d5; }
+      .cms-stat__label { display: block; color: var(--cms-muted); font-size: 14px; }
+      .cms-stat__value { display: block; margin-top: 8px; font-size: 28px; font-weight: 700; }
+      .cms-login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 32px; }
+      .cms-login-card { width: 100%; max-width: 480px; padding: 32px; }
+      .cms-form { display: grid; gap: 16px; }
+      .cms-form__field label { display: block; margin-bottom: 8px; font-weight: 700; }
+      .cms-form__field input { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 14px; font: inherit; background: #fff; }
+      .cms-alert { padding: 14px 16px; border-radius: 16px; border: 1px solid #f5c2c7; background: #fff1f2; color: var(--cms-danger); }
+      .cms-build-slot { min-height: 120px; }
+      .cms-placeholder-list { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+      .cms-placeholder-list li { padding: 14px 16px; border-radius: 16px; background: #fff; border: 1px solid #ece4d5; }
+      @media (max-width: 980px) {
+        .cms-shell { grid-template-columns: 1fr; }
+        .cms-shell__sidebar { border-right: 0; border-bottom: 1px solid rgba(36, 68, 47, 0.10); }
+      }
+    </style>
+  </head>
+  <body class="{{.pageClass}}">
+    {{.bodyHtml|raw}}
+  </body>
+</html>
