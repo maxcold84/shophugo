@@ -1,0 +1,46 @@
+<!-- D:\cod\shop_home_26\shophugo\hugo-site\layouts\_default\baseof.html -->
+{{ $siteTitle := site.Title }}
+{{ $brand := site.Params.brand | default $siteTitle }}
+{{ $tagline := site.Params.tagline | default "정적 우선 커머스 스토어" }}
+{{ $pageTitle := $brand }}
+{{ if and (not .IsHome) .Title }}
+  {{ $pageTitle = printf "%s | %s" .Title $brand }}
+{{ end }}
+{{ $description := .Description | default .Params.description | default $tagline }}
+<!doctype html>
+<html lang="{{ site.Language.Lang | default site.LanguageCode | default "ko" }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ $pageTitle }}</title>
+    <meta name="description" content="{{ $description }}">
+    <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#111827">
+    <link rel="canonical" href="{{ .Permalink }}">
+    <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+    {{ block "head" . }}{{ end }}
+  </head>
+  <body class="page{{ if .IsHome }} page--home{{ end }}{{ with .Section }} page--section-{{ . | urlize }}{{ end }}">
+    <a class="skip-link" href="#main-content">본문 바로가기</a>
+    {{ partial "header.html" . }}
+    <main id="main-content" class="site-main">
+      {{ block "main" . }}
+        <section class="page-shell">
+          <div class="page-shell__inner">
+            <p class="page-shell__eyebrow">Shop Hugo</p>
+            <h1>{{ .Title | default $brand }}</h1>
+            <p>{{ $tagline }}</p>
+            <p>이 영역은 다음 Step에서 상품 목록과 상세 템플릿으로 구체화됩니다.</p>
+          </div>
+        </section>
+      {{ end }}
+    </main>
+    {{ partial "footer.html" . }}
+    <noscript>
+      <div class="site-noscript">일부 동적 장바구니 기능은 JavaScript가 활성화되어야 동작합니다.</div>
+    </noscript>
+    <script src="{{ "js/htmx.min.js" | relURL }}" defer></script>
+    <script src="{{ "js/cart.js" | relURL }}" defer></script>
+    {{ block "scripts" . }}{{ end }}
+  </body>
+</html>

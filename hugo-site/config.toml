@@ -1,0 +1,29 @@
+baseURL = "http://localhost:8090/"
+languageCode = "ko-kr"
+defaultContentLanguage = "ko"
+title = "Shop Hugo"
+timeZone = "Asia/Seoul"
+enableRobotsTXT = true
+summaryLength = 24
+publishDir = "../pocketbase/pb_public"
+
+[pagination]
+pagerSize = 12
+
+[permalinks]
+products = "/products/:slug/"
+
+[taxonomies]
+category = "categories"
+tag = "tags"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[params]
+brand = "Shop Hugo"
+tagline = "Hugo와 PocketBase로 구동되는 정적 우선 커머스"
+currency = "KRW"
+locale = "ko-KR"

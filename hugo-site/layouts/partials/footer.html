@@ -1,0 +1,33 @@
+<!-- D:\cod\shop_home_26\shophugo\hugo-site\layouts\partials\footer.html -->
+{{ $brand := site.Params.brand | default site.Title }}
+{{ $tagline := site.Params.tagline | default "정적 우선 커머스" }}
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <section class="site-footer__column" aria-labelledby="footer-brand-title">
+      <h2 id="footer-brand-title">{{ $brand }}</h2>
+      <p>{{ $tagline }}</p>
+      <p>정적 렌더링과 HDA 조합으로 빠른 탐색, 탄탄한 SEO, 단순한 운영 흐름을 지향합니다.</p>
+    </section>
+
+    <nav class="site-footer__column" aria-label="바로가기">
+      <h2>바로가기</h2>
+      <a href="{{ "/" | relURL }}">홈</a>
+      <a href="{{ "products/" | relURL }}">전체 상품</a>
+      <a href="{{ "categories/" | relURL }}">카테고리</a>
+      <a href="{{ "cms" | relURL }}">운영 CMS</a>
+    </nav>
+
+    <section class="site-footer__column" aria-labelledby="footer-support-title">
+      <h2 id="footer-support-title">고객 지원</h2>
+      <p>평일 10:00 - 18:00</p>
+      <p><a href="mailto:support@shophugo.local">support@shophugo.local</a></p>
+      <p><a href="tel:+82-2-0000-0000">02-0000-0000</a></p>
+      <p>주문 및 재고 정보는 결제 직전에 서버에서 다시 검증됩니다.</p>
+    </section>
+  </div>
+
+  <div class="site-footer__meta">
+    <small>&copy; {{ now.Year }} {{ $brand }}. All rights reserved.</small>
+    <p>Hugo + PocketBase + htmx storefront boilerplate</p>
+  </div>
+</footer>
