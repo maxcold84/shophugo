@@ -1,0 +1,32 @@
+{{/* D:\cod\shop_home_26\shophugo\pocketbase\pb_hooks\views\hda\recently-viewed.html */}}
+<section class="recently-viewed-fragment recently-viewed-fragment--{{.sectionClass}}" data-recently-viewed-fragment>
+  <div class="recently-viewed-fragment__header">
+    <p class="recently-viewed-fragment__eyebrow">Recently Viewed</p>
+    <h2 class="recently-viewed-fragment__title">{{.title}}</h2>
+    <p class="recently-viewed-fragment__message">{{.message}}</p>
+  </div>
+
+  {{if .hasItems}}
+    <div class="recently-viewed-fragment__grid" aria-label="최근 본 상품 목록">
+      {{range .items}}
+        <article class="recently-viewed-fragment__card" data-sku="{{.sku}}">
+          <a class="recently-viewed-fragment__media" href="{{.href}}">
+            {{if .hasImage}}
+              <img src="{{.image}}" alt="{{.name}} 이미지" loading="lazy">
+            {{else}}
+              <div class="recently-viewed-fragment__placeholder" aria-hidden="true">{{.name}}</div>
+            {{end}}
+          </a>
+          <div class="recently-viewed-fragment__body">
+            <p class="recently-viewed-fragment__sku">SKU {{.sku}}</p>
+            <h3 class="recently-viewed-fragment__name"><a href="{{.href}}">{{.name}}</a></h3>
+            <p class="recently-viewed-fragment__price">{{.priceDisplay}}</p>
+            {{if .description}}<p class="recently-viewed-fragment__description">{{.description}}</p>{{end}}
+          </div>
+        </article>
+      {{end}}
+    </div>
+  {{else}}
+    <p class="recently-viewed-fragment__empty">최근 본 상품이 채워지면 이 영역이 자동으로 갱신됩니다.</p>
+  {{end}}
+</section>
