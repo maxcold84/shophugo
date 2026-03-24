@@ -1,0 +1,67 @@
+{{/* D:\cod\shop_home_26\shophugo\pocketbase\pb_hooks\views\cms\products\form.html */}}
+<div class="cms-shell">
+  <aside class="cms-shell__sidebar">
+    <a class="cms-shell__brand" href="/cms/products">
+      <p class="cms-shell__eyebrow">Shop Hugo</p>
+      <h1 class="cms-shell__title">{{.sidebarTitle}}</h1>
+      <p class="cms-shell__tagline">{{.sidebarTagline}}</p>
+    </a>
+    <nav class="cms-shell__nav">
+      <a href="/cms">대시보드</a>
+      <a href="/cms/products">상품 목록</a>
+      <a href="/cms/orders">주문 관리</a>
+    </nav>
+  </aside>
+
+  <main class="cms-shell__content">
+    <section class="cms-card cms-section">
+      <div class="cms-section__header">
+        <h2>{{.heading}}</h2>
+        <p>{{.description}}</p>
+      </div>
+      {{if .errorMessage}}<div class="cms-alert" role="alert">{{.errorMessage}}</div>{{end}}
+      <form class="cms-form" action="/cms/products/save" method="post" enctype="multipart/form-data" hx-post="/cms/products/save">
+        <input type="hidden" name="id" value="{{.id}}">
+        <div class="cms-form__field">
+          <label for="product-sku">SKU</label>
+          <input id="product-sku" name="sku" type="text" value="{{.sku}}" required>
+        </div>
+        <div class="cms-form__field">
+          <label for="product-name">상품명</label>
+          <input id="product-name" name="name" type="text" value="{{.name}}" required>
+        </div>
+        <div class="cms-form__field">
+          <label for="product-slug">Slug</label>
+          <input id="product-slug" name="slug" type="text" value="{{.slug}}">
+        </div>
+        <div class="cms-form__field">
+          <label for="product-price">가격</label>
+          <input id="product-price" name="price" type="number" step="1" value="{{.price}}">
+        </div>
+        <div class="cms-form__field">
+          <label for="product-stock">재고</label>
+          <input id="product-stock" name="stock" type="number" step="1" value="{{.stock}}">
+        </div>
+        <div class="cms-form__field">
+          <label for="product-description">설명</label>
+          <textarea id="product-description" name="description" rows="5">{{.descriptionField}}</textarea>
+        </div>
+        <div class="cms-form__field">
+          <label for="product-options">옵션 JSON</label>
+          <textarea id="product-options" name="options" rows="5">{{.optionsText}}</textarea>
+        </div>
+        <div class="cms-form__field">
+          <label for="product-tags">태그</label>
+          <input id="product-tags" name="tags" type="text" value="{{.tags}}">
+        </div>
+        <div class="cms-form__field">
+          <label><input name="active" type="checkbox" {{if .active}}checked{{end}}> 활성</label>
+        </div>
+        <div class="cms-form__field">
+          <label><input name="featured" type="checkbox" {{if .featured}}checked{{end}}> 추천</label>
+        </div>
+        <button class="cms-button" type="submit">{{.submitLabel}}</button>
+      </form>
+    </section>
+  </main>
+</div>

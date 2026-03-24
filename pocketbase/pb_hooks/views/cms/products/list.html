@@ -1,0 +1,118 @@
+{{/* D:\cod\shop_home_26\shophugo\pocketbase\pb_hooks\views\cms\products\list.html */}}
+{{if .partialOnly}}
+<div id="cms-products-table" class="cms-card cms-section">
+  <div class="cms-section__header">
+    <h2>상품 목록</h2>
+    <p>검색 결과 {{.rowCount}}건</p>
+  </div>
+  <table class="cms-table" style="width:100%;border-collapse:collapse;">
+    <thead>
+      <tr>
+        <th style="text-align:left;padding:10px 8px;">상품</th>
+        <th style="text-align:left;padding:10px 8px;">가격</th>
+        <th style="text-align:left;padding:10px 8px;">재고</th>
+        <th style="text-align:left;padding:10px 8px;">상태</th>
+        <th style="text-align:left;padding:10px 8px;">관리</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{if .hasRows}}
+        {{range .rows}}
+          <tr id="product-row-{{.id}}">
+            <td style="padding:14px 8px;"><strong>{{.name}}</strong><br><span style="color:#6b7280;">SKU {{.sku}}</span></td>
+            <td style="padding:14px 8px;">{{.priceDisplay}}</td>
+            <td style="padding:14px 8px;">{{.stock}}</td>
+            <td style="padding:14px 8px;">{{.statusLabel}}</td>
+            <td style="padding:14px 8px;display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="cms-link-button" href="/cms/products/{{.id}}">수정</a>
+              <button class="cms-button" type="button" hx-delete="/cms/products/{{.id}}" hx-target="#product-row-{{.id}}" hx-swap="outerHTML" hx-confirm="삭제하시겠습니까?">삭제</button>
+            </td>
+          </tr>
+        {{end}}
+      {{else}}
+        <tr>
+          <td colspan="5" style="padding:18px 8px;">{{.emptyMessage}}</td>
+        </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+{{else}}
+<div class="cms-shell">
+  <aside class="cms-shell__sidebar">
+    <a class="cms-shell__brand" href="/cms">
+      <p class="cms-shell__eyebrow">Shop Hugo</p>
+      <h1 class="cms-shell__title">상품 관리</h1>
+      <p class="cms-shell__tagline">htmx 검색과 삭제 응답이 연결된 운영 화면</p>
+    </a>
+    <nav class="cms-shell__nav">
+      <a href="/cms">대시보드</a>
+      <a href="/cms/products">상품 관리</a>
+      <a href="/cms/categories">카테고리 관리</a>
+      <a href="/cms/orders">주문 관리</a>
+      <a href="/cms/logout">로그아웃</a>
+    </nav>
+  </aside>
+
+  <main class="cms-shell__content">
+    <header class="cms-card cms-topbar">
+      <p class="cms-topbar__crumb">CMS / Products</p>
+      <div class="cms-topbar__actions">
+        <a class="cms-button" href="/cms/products/new">상품 등록</a>
+      </div>
+    </header>
+
+    <section class="cms-card cms-section">
+      <div class="cms-section__header">
+        <h2>상품 검색</h2>
+        <p>검색 시 테이블만 부분 갱신됩니다.</p>
+      </div>
+      <form class="cms-form" action="/cms/products" method="get" hx-get="/cms/products" hx-target="#cms-products-table" hx-swap="outerHTML">
+        <div class="cms-form__field">
+          <label for="cms-product-search">상품명 또는 SKU</label>
+          <input id="cms-product-search" name="q" type="search" value="{{.keyword}}" placeholder="예: shoes-001">
+        </div>
+        <button class="cms-button" type="submit">검색</button>
+      </form>
+    </section>
+
+    <div id="cms-products-table" class="cms-card cms-section">
+      <div class="cms-section__header">
+        <h2>상품 목록</h2>
+        <p>검색 결과 {{.rowCount}}건</p>
+      </div>
+      <table class="cms-table" style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr>
+            <th style="text-align:left;padding:10px 8px;">상품</th>
+            <th style="text-align:left;padding:10px 8px;">가격</th>
+            <th style="text-align:left;padding:10px 8px;">재고</th>
+            <th style="text-align:left;padding:10px 8px;">상태</th>
+            <th style="text-align:left;padding:10px 8px;">관리</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{if .hasRows}}
+            {{range .rows}}
+              <tr id="product-row-{{.id}}">
+                <td style="padding:14px 8px;"><strong>{{.name}}</strong><br><span style="color:#6b7280;">SKU {{.sku}}</span></td>
+                <td style="padding:14px 8px;">{{.priceDisplay}}</td>
+                <td style="padding:14px 8px;">{{.stock}}</td>
+                <td style="padding:14px 8px;">{{.statusLabel}}</td>
+                <td style="padding:14px 8px;display:flex;gap:8px;flex-wrap:wrap;">
+                  <a class="cms-link-button" href="/cms/products/{{.id}}">수정</a>
+                  <button class="cms-button" type="button" hx-delete="/cms/products/{{.id}}" hx-target="#product-row-{{.id}}" hx-swap="outerHTML" hx-confirm="삭제하시겠습니까?">삭제</button>
+                </td>
+              </tr>
+            {{end}}
+          {{else}}
+            <tr>
+              <td colspan="5" style="padding:18px 8px;">{{.emptyMessage}}</td>
+            </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+{{end}}
