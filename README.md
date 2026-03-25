@@ -30,13 +30,15 @@ hugo --source hugo-site --cleanDestinationDir
 3. PocketBase를 실행합니다.
 
 ```powershell
-pocketbase serve --dir=./pocketbase/pb_data --hooksDir=./pocketbase/pb_hooks --publicDir=./pocketbase/pb_public --http=127.0.0.1:8090
+pocketbase serve --dir=./pocketbase/pb_data --hooksDir=./pocketbase/pb_hooks --migrationsDir=./pocketbase/pb_migrations --publicDir=./pocketbase/pb_public --http=127.0.0.1:8090
 ```
 
 4. 접속 주소
 - 스토어: `http://127.0.0.1:8090/`
 - PocketBase Admin: `http://127.0.0.1:8090/_/`
 - CMS 로그인: `http://127.0.0.1:8090/cms/login`
+
+첫 실행처럼 `pocketbase/pb_data/`에 아직 데이터베이스가 없으면 PocketBase installer가 열리고, 여기서 새 슈퍼유저를 생성할 수 있습니다.
 
 ## Hugo 빌드
 
@@ -81,10 +83,12 @@ PocketBase import용 컬렉션 JSON은 다음 파일에 있습니다.
 
 - PocketBase hook 코드는 `goja ES5` 제약을 지켜야 합니다.
 - 현재 `hugo-site/static/js/htmx.min.js`는 로컬 개발용 placeholder shim입니다. 실제 배포 전에는 공식 htmx 2.x 배포 파일로 교체하는 것을 권장합니다.
-- `pocketbase/pb_data/`는 실행 중 변경되는 로컬 데이터 디렉터리입니다.
+- `pocketbase/pb_data/`는 실행 중 변경되는 로컬 데이터 디렉터리이며, DB/세션 파일은 버전 관리에 포함하지 않습니다.
+- 새로 시작하고 싶다면 `pocketbase/pb_data/`에서 `types.d.ts`를 제외한 파일을 비운 뒤 다시 `pocketbase serve ...`를 실행하면 installer가 다시 새 슈퍼유저 생성을 안내합니다.
 
 ## 배포 파일
 
 - systemd: `deploy/systemd/shop.service`
 - Caddy: `deploy/caddy/Caddyfile`
 - Nginx: `deploy/nginx/shop.conf`
+

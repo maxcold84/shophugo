@@ -53,7 +53,7 @@ boilerplate/
 │
 └── pocketbase/
     ├── pocketbase                    # 실행 바이너리
-    ├── pb_data/                      # SQLite + 업로드 파일 (자동 생성)
+    ├── pb_data/                      # SQLite + 업로드 파일 (자동 생성, 버전 관리 제외)
     ├── pb_public/                    # Hugo 빌드 결과물 (자동 생성)
     │
     ├── pb_hooks/
@@ -406,7 +406,7 @@ hugo --destination ../pocketbase/pb_public
 
 # 5. PocketBase 실행
 cd ../pocketbase
-./pocketbase serve
+./pocketbase serve --dir=./pb_data --hooksDir=./pb_hooks --migrationsDir=./pb_migrations --publicDir=./pb_public
 # → http://localhost:8090  쇼핑몰
 # → http://localhost:8090/_/  PocketBase Admin
 # → http://localhost:8090/cms  커스텀 CMS
@@ -433,7 +433,7 @@ After=network.target
 
 [Service]
 WorkingDirectory=/app/pocketbase
-ExecStart=/app/pocketbase/pocketbase serve --http="0.0.0.0:80"
+ExecStart=/app/pocketbase/pocketbase serve --dir=/app/pocketbase/pb_data --hooksDir=/app/pocketbase/pb_hooks --migrationsDir=/app/pocketbase/pb_migrations --publicDir=/app/pocketbase/pb_public --http="0.0.0.0:80"
 Restart=always
 User=www-data
 
@@ -541,3 +541,4 @@ Hugo 정적 이미지는 `hugo-site/static/images/`에 위치합니다.
 **장바구니 동기화 타이밍**
 로그인 후 `/hda/cart/sync` 호출 시 `localStorage`의 `shop_cart`를
 서버로 전송하고 즉시 비워야 이중 저장을 방지할 수 있습니다.
+

@@ -2,16 +2,16 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>캡 on Shop Hugo</title>
-    <link>http://localhost:8090/tags/%EC%BA%A1/</link>
+    <link>http://localhost:1313/tags/%EC%BA%A1/</link>
     <description>Recent content in 캡 on Shop Hugo</description>
     <generator>Hugo</generator>
     <language>ko-kr</language>
-    <atom:link href="http://localhost:8090/tags/%EC%BA%A1/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1313/tags/%EC%BA%A1/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>데일리 캡</title>
-      <link>http://localhost:8090/products/daily-cap/</link>
+      <link>http://localhost:1313/products/daily-cap/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>http://localhost:8090/products/daily-cap/</guid>
+      <guid>http://localhost:1313/products/daily-cap/</guid>
       <description>&lt;p&gt;깊지 않은 실루엣으로 부담 없이 매치할 수 있는 데일리 캡입니다.&lt;/p&gt;</description>
     </item>
   </channel>

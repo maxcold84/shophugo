@@ -1,0 +1,6 @@
+Backup created before validating first-run installer change.
+CreatedAt=2026-03-25T14:49:59
+Workspace=D:\cod\shop_home_26\shophugo
+Includes:
+- HEAD versions of README.md, ARCHITECTURE.md, deploy/systemd/shop.service
+- Current runtime PocketBase DB files from pocketbase/pb_data/

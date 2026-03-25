@@ -5,10 +5,11 @@ After=network.target
 [Service]
 Type=simple
 WorkingDirectory=/app/shophugo/pocketbase
-ExecStart=/app/shophugo/pocketbase/pocketbase serve --dir=/app/shophugo/pocketbase/pb_data --hooksDir=/app/shophugo/pocketbase/pb_hooks --publicDir=/app/shophugo/pocketbase/pb_public --http=127.0.0.1:8090
+ExecStart=/app/shophugo/pocketbase/pocketbase serve --dir=/app/shophugo/pocketbase/pb_data --hooksDir=/app/shophugo/pocketbase/pb_hooks --migrationsDir=/app/shophugo/pocketbase/pb_migrations --publicDir=/app/shophugo/pocketbase/pb_public --http=127.0.0.1:8090
 Restart=always
 RestartSec=3
 User=www-data
 
 [Install]
 WantedBy=multi-user.target
+
