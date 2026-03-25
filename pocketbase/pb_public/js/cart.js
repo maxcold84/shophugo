@@ -747,6 +747,52 @@
     return null;
   }
 
+  function findAncestorWithAttribute(node, attributeName) {
+    while (node && node !== document) {
+      if (node.getAttribute && node.getAttribute(attributeName) !== null) {
+        return node;
+      }
+
+      node = node.parentNode;
+    }
+
+    return null;
+  }
+
+  function getMiniCartMode() {
+    var panel = getMiniCartPanel();
+    var modeNode = panel ? panel.querySelector("[data-cart-panel-mode]") : null;
+    var mode = modeNode ? trim(modeNode.getAttribute("data-cart-panel-mode")) : "";
+
+    return mode === "validate" ? "validate" : "mini";
+  }
+
+  function getMiniCartEndpoint(mode) {
+    return mode === "validate" ? "/hda/cart/validate" : "/hda/cart/mini";
+  }
+
+  function getMiniCartScrollTop() {
+    var panel = getMiniCartPanel();
+    var list = panel ? panel.querySelector(".cart-mini__items, .cart-validate__items") : null;
+
+    if (!list) {
+      return 0;
+    }
+
+    return list.scrollTop || 0;
+  }
+
+  function restoreMiniCartScrollTop(scrollTop) {
+    var panel = getMiniCartPanel();
+    var list = panel ? panel.querySelector(".cart-mini__items, .cart-validate__items") : null;
+
+    if (!list || !scrollTop) {
+      return;
+    }
+
+    list.scrollTop = scrollTop;
+  }
+
   function isMiniCartOpen() {
     var panel = getMiniCartPanel();
 
@@ -801,9 +847,12 @@
     return pairs.join("&");
   }
 
-  function openMiniCart() {
+  function requestMiniCart(mode, options) {
     var panel = getMiniCartPanel();
     var payload;
+    var viewMode = mode === "validate" ? "validate" : "mini";
+    var shouldPreserveScroll = !!(options && options.preserveScroll);
+    var previousScrollTop = shouldPreserveScroll ? getMiniCartScrollTop() : 0;
 
     if (!panel || !window.fetch) {
       return;
@@ -812,7 +861,7 @@
     renderMiniCartLoading();
     payload = Cart.getHxVals();
 
-    window.fetch("/hda/cart/mini", {
+    window.fetch(getMiniCartEndpoint(viewMode), {
       method: "POST",
       headers: {
         "HX-Request": "true",
@@ -831,11 +880,21 @@
         if (window.htmx && typeof window.htmx.process === "function") {
           window.htmx.process(panel);
         }
+
+        restoreMiniCartScrollTop(previousScrollTop);
       })
       .catch(function() {
         panel.innerHTML = '<div class="cart-mini cart-mini--warning" data-cart-mini><div class="cart-mini__header"><p class="cart-mini__eyebrow">Mini Cart</p><h2 class="cart-mini__title">장바구니를 열지 못했습니다.</h2><p class="cart-mini__hint">페이지를 새로고침한 뒤 다시 시도해주세요.</p></div></div>';
         setMiniCartOpen(true);
       });
+  }
+
+  function openMiniCart() {
+    requestMiniCart("mini");
+  }
+
+  function refreshMiniCart(options) {
+    requestMiniCart(getMiniCartMode(), options);
   }
 
   function closeMiniCart() {
@@ -849,8 +908,21 @@
 
     document.addEventListener("click", function(event) {
       var target = event.target || event.srcElement;
+      var removeButton = findAncestorWithAttribute(target, "data-cart-remove");
       var button = findMiniCartButton(target);
       var panel = getMiniCartPanel();
+
+      if (removeButton) {
+        if (event.preventDefault) {
+          event.preventDefault();
+        } else {
+          event.returnValue = false;
+        }
+
+        Cart.remove(removeButton.getAttribute("data-sku"), removeButton.getAttribute("data-option"));
+        refreshMiniCart({ preserveScroll: true });
+        return;
+      }
 
       if (button) {
         if (hasClass(button, "site-header__cart") && isMiniCartOpen()) {
@@ -864,8 +936,6 @@
           return;
         }
 
-        renderMiniCartLoading();
-
         if (!(window.htmx && (button.getAttribute("hx-post") || button.getAttribute("hx-get")))) {
           if (event.preventDefault) {
             event.preventDefault();
@@ -874,8 +944,10 @@
           }
 
           openMiniCart();
+          return;
         }
 
+        renderMiniCartLoading();
         return;
       }
 

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Storefront Debug"
+  short_description: "Hugo+PocketBase 캐시·훅 불일치 점검"
+  default_prompt: "Use $debug-hugo-pocketbase-storefront to diagnose why local Hugo + PocketBase storefront changes are not appearing in the browser."
+
+policy:
+  allow_implicit_invocation: true

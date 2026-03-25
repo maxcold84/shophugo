@@ -17,7 +17,7 @@
     <meta name="robots" content="index,follow">
     <meta name="theme-color" content="#111827">
     <link rel="canonical" href="{{ .Permalink }}">
-    <link rel="stylesheet" href="{{ "css/main.css" | relURL }}?v=cart-dropdown-ui">
+    <link rel="stylesheet" href="{{ "css/main.css" | relURL }}?v=cart-dropdown-ui-20260325-2">
     {{ block "head" . }}{{ end }}
   </head>
   <body class="page{{ if .IsHome }} page--home{{ end }}{{ with .Section }} page--section-{{ . | urlize }}{{ end }}">
@@ -40,7 +40,7 @@
       <div class="site-noscript">일부 동적 장바구니 기능은 JavaScript가 활성화되어야 동작합니다.</div>
     </noscript>
     <script src="{{ "js/htmx.min.js" | relURL }}?v=official-2-0-8" defer></script>
-    <script src="{{ "js/cart.js" | relURL }}?v=cart-dropdown-ui" defer></script>
+    <script src="{{ "js/cart.js" | relURL }}?v=cart-dropdown-ui-20260325-2" defer></script>
     {{ block "scripts" . }}{{ end }}
   </body>
 </html>

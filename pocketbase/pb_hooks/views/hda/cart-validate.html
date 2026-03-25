@@ -1,5 +1,5 @@
 {{/* D:\cod\shop_home_26\shophugo\pocketbase\pb_hooks\views\hda\cart-validate.html */}}
-<div class="cart-validate cart-validate--{{.summaryClass}}" data-cart-validate>
+<div class="cart-validate cart-validate--{{.summaryClass}}" data-cart-validate data-cart-panel-mode="validate">
   <div class="cart-validate__header">
     <p class="cart-validate__eyebrow">{{.modeLabel}}</p>
     <h2 class="cart-validate__title">{{.summaryLabel}}</h2>
@@ -18,8 +18,19 @@
             <p class="cart-validate__item-meta">SKU {{.sku}}{{if .option}} · 옵션 {{.option}}{{end}}</p>
           </div>
           <div class="cart-validate__item-side">
-            <span class="cart-validate__item-qty">요청 {{.requestedQuantity}}개{{if ne .requestedQuantity .quantity}} → 적용 {{.quantity}}개{{end}}</span>
-            <span class="cart-validate__item-total">{{.lineTotalDisplay}}</span>
+            <div class="cart-validate__item-metrics">
+              <span class="cart-validate__item-qty">요청 {{.requestedQuantity}}개{{if ne .requestedQuantity .quantity}} → 적용 {{.quantity}}개{{end}}</span>
+              <span class="cart-validate__item-total">{{.lineTotalDisplay}}</span>
+            </div>
+            <button
+              class="cart-validate__remove"
+              type="button"
+              data-cart-remove="true"
+              data-sku="{{.sku}}"
+              data-option="{{.option}}"
+              aria-label="{{.name}} 상품 삭제">
+              삭제
+            </button>
           </div>
           <p class="cart-validate__item-status">{{.statusLabel}} · {{.message}}</p>
         </li>

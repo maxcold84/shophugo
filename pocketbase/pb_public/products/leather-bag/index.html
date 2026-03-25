@@ -17,7 +17,7 @@
     <meta name="robots" content="index,follow">
     <meta name="theme-color" content="#111827">
     <link rel="canonical" href="http://localhost:8090/products/leather-bag/">
-    <link rel="stylesheet" href="/css/main.css?v=cart-dropdown-ui">
+    <link rel="stylesheet" href="/css/main.css?v=cart-dropdown-ui-20260325-2">
     
   </head>
   <body class="page page--section-products">
@@ -53,11 +53,7 @@
         class="site-header__cart"
         type="button"
         aria-controls="cart-mini-panel"
-        aria-expanded="false"
-        hx-post="/hda/cart/mini"
-        hx-target="#cart-mini-panel"
-        hx-swap="innerHTML"
-        hx-vals="js:window.Cart ? Cart.getHxVals() : { items: '[]', cart: '[]', cartCount: 0, cartSubtotal: 0 }">
+        aria-expanded="false">
         <span class="site-header__cart-label">장바구니</span>
         <span class="site-header__cart-summary" data-cart-empty>비어 있음</span>
         <span class="site-header__cart-summary" data-cart-filled hidden>
@@ -70,6 +66,7 @@
     </div>
   </div>
 </header>
+
     <main id="main-content" class="site-main">
       
 
@@ -131,10 +128,8 @@
         <button
           class="product-detail__mini-cart-button"
           type="button"
-          hx-post="/hda/cart/mini"
-          hx-target="#cart-mini-panel"
-          hx-swap="innerHTML"
-          hx-vals="js:window.Cart ? Cart.getHxVals() : { items: '[]', cart: '[]', cartCount: 0, cartSubtotal: 0 }">
+          aria-controls="cart-mini-panel"
+          aria-expanded="false">
           미니 장바구니 열기
         </button>
       </div>
@@ -218,7 +213,7 @@
       <div class="site-noscript">일부 동적 장바구니 기능은 JavaScript가 활성화되어야 동작합니다.</div>
     </noscript>
     <script src="/js/htmx.min.js?v=official-2-0-8" defer></script>
-    <script src="/js/cart.js?v=cart-dropdown-ui" defer></script>
+    <script src="/js/cart.js?v=cart-dropdown-ui-20260325-2" defer></script>
     
 <script>
 (function(window, document) {

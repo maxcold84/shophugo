@@ -1,5 +1,5 @@
 {{/* D:\cod\shop_home_26\shophugo\pocketbase\pb_hooks\views\hda\cart-mini.html */}}
-<div class="cart-mini cart-mini--{{.summaryClass}}" data-cart-mini>
+<div class="cart-mini cart-mini--{{.summaryClass}}" data-cart-mini data-cart-panel-mode="mini">
   <div class="cart-mini__header">
     <p class="cart-mini__eyebrow">{{.modeLabel}}</p>
     <h2 class="cart-mini__title">{{.summaryLabel}}</h2>
@@ -17,8 +17,19 @@
             <p class="cart-mini__item-meta">SKU {{.sku}}{{if .option}} · 옵션 {{.option}}{{end}}</p>
           </div>
           <div class="cart-mini__item-side">
-            <span class="cart-mini__item-qty">{{.quantity}}개</span>
-            <span class="cart-mini__item-total">{{.lineTotalDisplay}}</span>
+            <div class="cart-mini__item-metrics">
+              <span class="cart-mini__item-qty">{{.quantity}}개</span>
+              <span class="cart-mini__item-total">{{.lineTotalDisplay}}</span>
+            </div>
+            <button
+              class="cart-mini__remove"
+              type="button"
+              data-cart-remove="true"
+              data-sku="{{.sku}}"
+              data-option="{{.option}}"
+              aria-label="{{.name}} 상품 삭제">
+              삭제
+            </button>
           </div>
           <p class="cart-mini__item-status">{{.statusLabel}} · {{.message}}</p>
         </li>
