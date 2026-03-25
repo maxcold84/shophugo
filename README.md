@@ -73,11 +73,14 @@ hugo --source hugo-site --cleanDestinationDir
 
 ## 컬렉션 스키마 import
 
-PocketBase import용 컬렉션 JSON은 다음 파일에 있습니다.
+PocketBase 컬렉션 import 파일은 다음 두 가지 형태로 준비되어 있습니다.
 
 - `pocketbase/pb_migrations/collections.import.json`
+- `pocketbase/pb_migrations/collections.dashboard.import.json`
 
-관리 API의 `/api/collections/import`로 전달할 수 있는 형태를 기준으로 작성했습니다.
+`collections.import.json`은 관리 API의 `/api/collections/import`로 전달할 수 있는 `{ deleteMissing, collections }` 형태입니다.
+
+`collections.dashboard.import.json`은 Dashboard의 `Settings > Import collections`에서 바로 업로드할 수 있도록 `collections` 배열만 분리한 형태입니다.
 
 ## 주의사항
 
