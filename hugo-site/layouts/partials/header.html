@@ -29,6 +29,7 @@
         class="site-header__cart"
         type="button"
         aria-controls="cart-mini-panel"
+        aria-expanded="false"
         hx-post="/hda/cart/mini"
         hx-target="#cart-mini-panel"
         hx-swap="innerHTML"
@@ -40,8 +41,8 @@
         </span>
         <span class="site-header__cart-badge" data-cart-count>0</span>
       </button>
+
+      <div id="cart-mini-panel" class="site-header__cart-panel" aria-live="polite"></div>
     </div>
   </div>
-
-  <div id="cart-mini-panel" class="site-header__cart-panel" aria-live="polite"></div>
 </header>

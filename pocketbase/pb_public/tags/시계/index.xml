@@ -2,16 +2,16 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>시계 on Shop Hugo</title>
-    <link>http://localhost:1313/tags/%EC%8B%9C%EA%B3%84/</link>
+    <link>http://localhost:8090/tags/%EC%8B%9C%EA%B3%84/</link>
     <description>Recent content in 시계 on Shop Hugo</description>
     <generator>Hugo</generator>
     <language>ko-kr</language>
-    <atom:link href="http://localhost:1313/tags/%EC%8B%9C%EA%B3%84/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:8090/tags/%EC%8B%9C%EA%B3%84/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>미니멀 워치</title>
-      <link>http://localhost:1313/products/minimal-watch/</link>
+      <link>http://localhost:8090/products/minimal-watch/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/products/minimal-watch/</guid>
+      <guid>http://localhost:8090/products/minimal-watch/</guid>
       <description>&lt;p&gt;심플한 다이얼과 슬림한 비율로 포멀과 캐주얼 사이를 자연스럽게 잇습니다.&lt;/p&gt;</description>
     </item>
   </channel>

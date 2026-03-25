@@ -104,7 +104,7 @@ pre { white-space: pre-wrap; word-break: break-word; }
 .site-header__nav { display: flex; gap: 14px; flex-wrap: wrap; }
 .site-header__nav a { text-decoration: none; padding: 10px 12px; border-radius: 999px; }
 .site-header__nav a:hover { background: rgba(255,255,255,0.7); }
-.site-header__actions { display: grid; grid-template-columns: minmax(220px, 280px) auto; gap: 12px; align-items: center; }
+.site-header__actions { position: relative; display: grid; grid-template-columns: minmax(220px, 280px) auto; gap: 12px; align-items: center; }
 .site-header__search { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
 .site-header__search label { position: absolute; left: -9999px; }
 .site-header__search input { padding: 12px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,0.86); }
@@ -123,10 +123,32 @@ pre { white-space: pre-wrap; word-break: break-word; }
   color: #fff;
   font-weight: 700;
 }
-.site-header__cart { position: relative; display: inline-flex; align-items: center; gap: 8px; justify-content: center; min-height: 48px; padding-right: 52px; }
+.site-header__cart { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; justify-content: center; min-height: 48px; padding-right: 52px; }
+.site-header__cart[aria-expanded="true"] { box-shadow: 0 0 0 3px rgba(53, 98, 76, 0.18); }
 .site-header__cart-summary { font-size: 14px; }
 .site-header__cart-badge { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: #fff; color: var(--accent); font-weight: 700; }
-.site-header__cart-panel { width: min(calc(100% - 32px), var(--content)); margin: 0 auto; }
+.site-header__cart-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 40;
+  width: min(420px, calc(100vw - 32px));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+}
+.site-header__cart-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.site-header__cart-panel .cart-mini,
+.site-header__cart-panel .cart-validate {
+  margin: 0;
+}
 
 .catalog-hero__inner,
 .product-detail__inner,

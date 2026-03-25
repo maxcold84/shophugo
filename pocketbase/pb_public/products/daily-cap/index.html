@@ -9,15 +9,15 @@
 
 <!doctype html>
 <html lang="ko">
-  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>데일리 캡 | Shop Hugo</title>
     <meta name="description" content="어떤 스타일에도 가볍게 더하는 볼캡">
     <meta name="robots" content="index,follow">
     <meta name="theme-color" content="#111827">
-    <link rel="canonical" href="http://localhost:1313/products/daily-cap/">
-    <link rel="stylesheet" href="/css/main.css">
+    <link rel="canonical" href="http://localhost:8090/products/daily-cap/">
+    <link rel="stylesheet" href="/css/main.css?v=cart-dropdown-ui">
     
   </head>
   <body class="page page--section-products">
@@ -53,6 +53,7 @@
         class="site-header__cart"
         type="button"
         aria-controls="cart-mini-panel"
+        aria-expanded="false"
         hx-post="/hda/cart/mini"
         hx-target="#cart-mini-panel"
         hx-swap="innerHTML"
@@ -64,10 +65,10 @@
         </span>
         <span class="site-header__cart-badge" data-cart-count>0</span>
       </button>
+
+      <div id="cart-mini-panel" class="site-header__cart-panel" aria-live="polite"></div>
     </div>
   </div>
-
-  <div id="cart-mini-panel" class="site-header__cart-panel" aria-live="polite"></div>
 </header>
     <main id="main-content" class="site-main">
       
@@ -216,8 +217,8 @@
     <noscript>
       <div class="site-noscript">일부 동적 장바구니 기능은 JavaScript가 활성화되어야 동작합니다.</div>
     </noscript>
-    <script src="/js/htmx.min.js" defer></script>
-    <script src="/js/cart.js" defer></script>
+    <script src="/js/htmx.min.js?v=official-2-0-8" defer></script>
+    <script src="/js/cart.js?v=cart-dropdown-ui" defer></script>
     
 <script>
 (function(window, document) {
@@ -303,10 +304,14 @@
           window.ShopState.syncDom(document);
         }
 
+        if (window.Cart && typeof window.Cart.openMiniCart === "function") {
+          window.Cart.openMiniCart();
+        }
+
         if (root && root.querySelector) {
           feedback = root.querySelector("[data-product-cart-message]");
           if (feedback) {
-            feedback.textContent = "장바구니에 담았습니다. 헤더에서 수량을 바로 확인할 수 있습니다.";
+            feedback.textContent = "장바구니에 담았습니다. 미니 장바구니를 바로 열었습니다.";
           }
         }
 

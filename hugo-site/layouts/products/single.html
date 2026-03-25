@@ -204,10 +204,14 @@
           window.ShopState.syncDom(document);
         }
 
+        if (window.Cart && typeof window.Cart.openMiniCart === "function") {
+          window.Cart.openMiniCart();
+        }
+
         if (root && root.querySelector) {
           feedback = root.querySelector("[data-product-cart-message]");
           if (feedback) {
-            feedback.textContent = "장바구니에 담았습니다. 헤더에서 수량을 바로 확인할 수 있습니다.";
+            feedback.textContent = "장바구니에 담았습니다. 미니 장바구니를 바로 열었습니다.";
           }
         }
 

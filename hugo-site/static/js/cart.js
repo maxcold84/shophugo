@@ -588,6 +588,12 @@
     toHxVals: function() {
       return this.getHxVals();
     },
+    openMiniCart: function() {
+      openMiniCart();
+    },
+    closeMiniCart: function() {
+      closeMiniCart();
+    },
     syncDom: function(root) {
       var snapshot = this.snapshot();
       syncCartDom(root || document, snapshot);
@@ -702,9 +708,241 @@
     });
   }
 
+  function containsNode(root, node) {
+    while (node) {
+      if (node === root) {
+        return true;
+      }
+
+      node = node.parentNode;
+    }
+
+    return false;
+  }
+
+  function hasClass(node, className) {
+    var classNames;
+
+    if (!node || !node.className) {
+      return false;
+    }
+
+    classNames = " " + String(node.className) + " ";
+    return classNames.indexOf(" " + className + " ") !== -1;
+  }
+
+  function getMiniCartPanel() {
+    return document.getElementById("cart-mini-panel");
+  }
+
+  function findMiniCartButton(node) {
+    while (node && node !== document) {
+      if (node.getAttribute && node.getAttribute("aria-controls") === "cart-mini-panel") {
+        return node;
+      }
+
+      node = node.parentNode;
+    }
+
+    return null;
+  }
+
+  function isMiniCartOpen() {
+    var panel = getMiniCartPanel();
+
+    if (!panel) {
+      return false;
+    }
+
+    return hasClass(panel, "is-open");
+  }
+
+  function setMiniCartOpen(isOpen) {
+    var panel = getMiniCartPanel();
+
+    if (!panel) {
+      return;
+    }
+
+    if (isOpen) {
+      panel.classList.add("is-open");
+    } else {
+      panel.classList.remove("is-open");
+    }
+
+    each(queryAll(document, "[aria-controls='cart-mini-panel']"), function(button) {
+      button.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+  }
+
+  function renderMiniCartLoading() {
+    var panel = getMiniCartPanel();
+
+    if (!panel) {
+      return;
+    }
+
+    panel.innerHTML = '<div class="cart-mini cart-mini--loading" data-cart-mini><div class="cart-mini__header"><p class="cart-mini__eyebrow">Mini Cart</p><h2 class="cart-mini__title">장바구니를 불러오는 중입니다.</h2><p class="cart-mini__hint">잠시만 기다려 주세요.</p></div></div>';
+    setMiniCartOpen(true);
+  }
+
+  function encodeForm(values) {
+    var pairs = [];
+    var key;
+
+    for (key in values) {
+      if (!values.hasOwnProperty(key)) {
+        continue;
+      }
+
+      pairs.push(encodeURIComponent(key) + "=" + encodeURIComponent(String(values[key])));
+    }
+
+    return pairs.join("&");
+  }
+
+  function openMiniCart() {
+    var panel = getMiniCartPanel();
+    var payload;
+
+    if (!panel || !window.fetch) {
+      return;
+    }
+
+    renderMiniCartLoading();
+    payload = Cart.getHxVals();
+
+    window.fetch("/hda/cart/mini", {
+      method: "POST",
+      headers: {
+        "HX-Request": "true",
+        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+      },
+      credentials: "same-origin",
+      body: encodeForm(payload)
+    })
+      .then(function(response) {
+        return response.text();
+      })
+      .then(function(html) {
+        panel.innerHTML = html;
+        setMiniCartOpen(true);
+
+        if (window.htmx && typeof window.htmx.process === "function") {
+          window.htmx.process(panel);
+        }
+      })
+      .catch(function() {
+        panel.innerHTML = '<div class="cart-mini cart-mini--warning" data-cart-mini><div class="cart-mini__header"><p class="cart-mini__eyebrow">Mini Cart</p><h2 class="cart-mini__title">장바구니를 열지 못했습니다.</h2><p class="cart-mini__hint">페이지를 새로고침한 뒤 다시 시도해주세요.</p></div></div>';
+        setMiniCartOpen(true);
+      });
+  }
+
+  function closeMiniCart() {
+    setMiniCartOpen(false);
+  }
+
+  function bindMiniCartControls() {
+    if (!document.addEventListener) {
+      return;
+    }
+
+    document.addEventListener("click", function(event) {
+      var target = event.target || event.srcElement;
+      var button = findMiniCartButton(target);
+      var panel = getMiniCartPanel();
+
+      if (button) {
+        if (hasClass(button, "site-header__cart") && isMiniCartOpen()) {
+          if (event.preventDefault) {
+            event.preventDefault();
+          } else {
+            event.returnValue = false;
+          }
+
+          closeMiniCart();
+          return;
+        }
+
+        renderMiniCartLoading();
+
+        if (!(window.htmx && (button.getAttribute("hx-post") || button.getAttribute("hx-get")))) {
+          if (event.preventDefault) {
+            event.preventDefault();
+          } else {
+            event.returnValue = false;
+          }
+
+          openMiniCart();
+        }
+
+        return;
+      }
+
+      if (!panel || !isMiniCartOpen()) {
+        return;
+      }
+
+      if (containsNode(panel, target)) {
+        return;
+      }
+
+      closeMiniCart();
+    }, true);
+
+    document.addEventListener("keydown", function(event) {
+      var key = event && (event.key || event.keyCode);
+
+      if (key === "Escape" || key === "Esc" || key === 27) {
+        closeMiniCart();
+      }
+    });
+  }
+
+  function bindMiniCartHtmxEvents() {
+    if (!document.body || !document.body.addEventListener) {
+      return;
+    }
+
+    document.body.addEventListener("htmx:beforeRequest", function(event) {
+      var detail = event ? event.detail : null;
+      var panel = getMiniCartPanel();
+      var button = detail ? findMiniCartButton(detail.elt) : null;
+
+      if (!panel) {
+        return;
+      }
+
+      if (button || (detail && detail.target === panel)) {
+        renderMiniCartLoading();
+      }
+    });
+
+    document.body.addEventListener("htmx:afterSwap", function(event) {
+      var detail = event ? event.detail : null;
+      var panel = getMiniCartPanel();
+
+      if (panel && detail && detail.target === panel) {
+        setMiniCartOpen(true);
+      }
+    });
+
+    document.body.addEventListener("htmx:responseError", function(event) {
+      var detail = event ? event.detail : null;
+      var panel = getMiniCartPanel();
+
+      if (panel && detail && detail.target === panel) {
+        panel.innerHTML = '<div class="cart-mini cart-mini--warning" data-cart-mini><div class="cart-mini__header"><p class="cart-mini__eyebrow">Mini Cart</p><h2 class="cart-mini__title">장바구니를 열지 못했습니다.</h2><p class="cart-mini__hint">잠시 후 다시 시도해 주세요.</p></div></div>';
+        setMiniCartOpen(true);
+      }
+    });
+  }
+
   function initialize() {
     syncDom(document);
     bindAutoTracking();
+    bindMiniCartControls();
+    bindMiniCartHtmxEvents();
   }
 
   window.Cart = Cart;
